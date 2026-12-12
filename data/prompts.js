@@ -273,7 +273,6 @@ Include:
 - Two examples: one straightforward example and one reflecting the expected curriculum challenge.
 - Common misconceptions: up to 3 likely misunderstandings and why they are incorrect.
 - Helpful questions: 3 questions I could ask to encourage pupils to think independently.
-- Signs of understanding: what I should listen or look for when supporting pupils.
 
 Write for an adult who may be unfamiliar with the topic. Keep the briefing practical and easy to scan during a lesson.
 
@@ -289,8 +288,7 @@ Optional: [Add a specific question, describe the lesson, paste lesson content or
         { label: "Key vocabulary", items: ["Ratio: a comparison between quantities.", "Equivalent ratio: a ratio expressing the same relationship.", "Scale factor: the number by which each quantity is multiplied."] },
         { label: "Examples", paras: ["2:3 is equivalent to 6:9 because both quantities have been multiplied by 3.", "To share £25 in the ratio 2:3, divide £25 by the five total parts. Each part is worth £5, giving shares of £10 and £15."] },
         { label: "Common misconception", paras: ["2:3 and 4:5 are not equivalent. Adding the same number to both quantities does not preserve the ratio."] },
-        { label: "Helpful questions", items: ["What does each number represent?", "How many parts are there altogether?", "What has happened to both parts?"] },
-        { label: "Signs of understanding", paras: ["The pupil can explain why both quantities must be scaled by the same factor."] }
+        { label: "Helpful questions", items: ["What does each number represent?", "How many parts are there altogether?", "What has happened to both parts?"] }
       ]
     }
   },

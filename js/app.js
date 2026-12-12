@@ -612,6 +612,32 @@
     }
   });
 
+  /* ---------- Recently used: clear from the list itself ---------- */
+  $("recent-clear").addEventListener("click", function () {
+    state.recent = []; store.del(KEY.recent); renderRecent();
+    announce("Recently used prompts cleared from this browser");
+    $("search").focus();
+  });
+
+  /* ---------- Sticky header: reserve its full height, shrink to frosted glass on scroll ---------- */
+  var header = document.querySelector(".site-header");
+  function measureHeader() {
+    if (!header.classList.contains("is-compact")) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var compact = header.classList.contains("is-compact");
+    if (!compact && y > 40) header.classList.add("is-compact");
+    else if (compact && y < 8) header.classList.remove("is-compact");
+  }
+  if (window.ResizeObserver) new ResizeObserver(measureHeader).observe(header);
+  window.addEventListener("resize", measureHeader);
+  window.addEventListener("load", measureHeader);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeader);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  measureHeader();
+  onScroll();
+
   /* ---------- Start ---------- */
   all("[data-copilot]").forEach(function (a) { if (CONFIG.copilotUrl) a.href = CONFIG.copilotUrl; });
   all("[data-version]").forEach(function (el) { el.textContent = CONFIG.version || "1.0"; });

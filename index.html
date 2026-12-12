@@ -17,14 +17,14 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <img class="logo" src="assets/logo.webp" alt="School crest" width="56" height="56">
-    <div class="brand">
-      <div class="brand-row">
+    <div class="brand-group">
+      <img class="logo" src="assets/logo.webp" alt="School crest" width="56" height="56">
+      <div class="brand">
         <h1 class="site-title">AI SEND Studio</h1>
-        <span class="banner">Prompt Library</span>
+        <p class="tagline">Adapt the resource. Keep the ambition.</p>
       </div>
-      <p class="tagline">Adapt the resource. Keep the ambition.</p>
     </div>
+    <span class="banner header-banner">Prompt Library</span>
     <div class="header-actions">
       <button class="header-link" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
       <a class="copilot-btn" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
@@ -74,6 +74,7 @@
   <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
     <h2 id="recent-title">Recently used</h2>
     <ul class="recent-list" id="recent-list"></ul>
+    <button class="text-btn recent-clear" id="recent-clear" type="button">Clear<span class="sr-only"> recently used</span></button>
   </section>
 
   <h2 class="sr-only">Prompts</h2>
@@ -99,7 +100,7 @@
 <!-- Prompt tools drawer -->
 <dialog class="drawer" id="tools-drawer" aria-labelledby="tools-title">
   <div class="dialog-head">
-    <h2 id="tools-title">Prompt tools</h2>
+    <h2 id="tools-title"><span class="banner">Prompt tools</span></h2>
     <button class="icon-btn close" type="button" data-close aria-label="Close prompt tools"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="drawer-intro">Already have a response in Copilot? Copy a tool and send it as your next message.</p>
@@ -157,22 +158,38 @@
       <li class="pillar p1">
         <h3><span class="num" aria-hidden="true">1</span>Protect thinking</h3>
         <p class="pillar-lead">AI should strengthen learning without replacing the thinking through which learning happens.</p>
-        <p><strong>In AI SEND Studio:</strong> Adaptation prompts preserve learning objectives, essential subject vocabulary and intellectual challenge. Scaffolding supports access while encouraging pupils to think independently.</p>
+        <button class="text-btn pillar-more" type="button" popovertarget="pop-1">In AI SEND Studio<span class="sr-only">: Protect thinking</span></button>
+        <div class="pillar-pop p1" id="pop-1" popover>
+          <div class="pop-head"><h4>Pillar 1 in AI SEND Studio</h4><button class="icon-btn" type="button" popovertarget="pop-1" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <p>Adaptation prompts preserve learning objectives, essential subject vocabulary and intellectual challenge. Scaffolding supports access while encouraging pupils to think independently.</p>
+        </div>
       </li>
       <li class="pillar p2">
         <h3><span class="num" aria-hidden="true">2</span>Keep judgement human</h3>
         <p class="pillar-lead">Professional expertise, critical evaluation and accountability remain central.</p>
-        <p><strong>In AI SEND Studio:</strong> Staff remain responsible for checking accuracy, bias, suitability and educational value. Review tools identify potential issues and decisions requiring professional judgement.</p>
+        <button class="text-btn pillar-more" type="button" popovertarget="pop-2">In AI SEND Studio<span class="sr-only">: Keep judgement human</span></button>
+        <div class="pillar-pop p2" id="pop-2" popover>
+          <div class="pop-head"><h4>Pillar 2 in AI SEND Studio</h4><button class="icon-btn" type="button" popovertarget="pop-2" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <p>Staff remain responsible for checking accuracy, bias, suitability and educational value. Review tools identify potential issues and decisions requiring professional judgement.</p>
+        </div>
       </li>
       <li class="pillar p3">
         <h3><span class="num" aria-hidden="true">3</span>Safeguarding first</h3>
         <p class="pillar-lead">Use approved tools, protect personal information and respond responsibly to risks.</p>
-        <p><strong>In AI SEND Studio:</strong> Staff are directed to school-approved Copilot. Prompts are designed to work without identifiable pupil information and safeguarding guidance encourages staff to check materials before uploading them.</p>
+        <button class="text-btn pillar-more" type="button" popovertarget="pop-3">In AI SEND Studio<span class="sr-only">: Safeguarding first</span></button>
+        <div class="pillar-pop p3" id="pop-3" popover>
+          <div class="pop-head"><h4>Pillar 3 in AI SEND Studio</h4><button class="icon-btn" type="button" popovertarget="pop-3" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <p>Staff are directed to school-approved Copilot. Prompts are designed to work without identifiable pupil information and safeguarding guidance encourages staff to check materials before uploading them.</p>
+        </div>
       </li>
       <li class="pillar p4">
         <h3><span class="num" aria-hidden="true">4</span>Share the benefit</h3>
         <p class="pillar-lead">Improve access, reduce unnecessary workload and build capability for all.</p>
-        <p><strong>In AI SEND Studio:</strong> A curated library supports teachers and teaching assistants, improves access to learning and encourages effective, responsible practice across different subjects and roles.</p>
+        <button class="text-btn pillar-more" type="button" popovertarget="pop-4">In AI SEND Studio<span class="sr-only">: Share the benefit</span></button>
+        <div class="pillar-pop p4" id="pop-4" popover>
+          <div class="pop-head"><h4>Pillar 4 in AI SEND Studio</h4><button class="icon-btn" type="button" popovertarget="pop-4" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <p>A curated library supports teachers and teaching assistants, improves access to learning and encourages effective, responsible practice across different subjects and roles.</p>
+        </div>
       </li>
     </ol>
     <div class="charter-foot">

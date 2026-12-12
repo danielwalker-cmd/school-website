@@ -225,6 +225,7 @@ Give IT the whole folder (or the ZIP). It can be served by any web server that s
 - Keyboard: all controls are reachable with Tab; Ctrl + K (Cmd + K on Mac) jumps to search; Escape closes dialogs and the drawer, and focus returns to the button that opened them. In the drawer, arrow keys move between tabs.
 - Screen readers: results counts, copying, starring and preference changes are announced.
 - Text size options (Default, Large, Extra large) scale the whole interface. Browser zoom is supported.
+- The header stays at the top of the screen and shrinks once the page is scrolled. Its full height is measured automatically, so content is never hidden underneath it.
 - Reduced-motion preferences switch off transitions.
 - Body text uses each device's system font (Segoe UI on Windows; the system UI font on Chromebooks).
 

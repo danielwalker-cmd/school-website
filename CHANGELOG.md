@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0 (December 2026), later changes made in the preview
+
+- Header stays at the top of the page. Once you scroll, it shrinks and becomes frosted glass (falls back to solid navy where the browser can't blur).
+- Prompt Library banner moved to the centre of the header.
+- The Open school Copilot button glows in rainbow colours on hover and keyboard focus.
+- Charter panel: each pillar's "In AI SEND Studio" text now opens in its own pop-up. Escape closes the pop-up first, then the panel.
+- Prompt tools heading styled as an angled banner.
+- Recently used has its own Clear button.
+- "Get up to speed with a lesson": removed "Signs of understanding" from the prompt and from its example.
+
 ## 1.0 (December 2026), pre-launch refinement
 
 ### Prompt library
