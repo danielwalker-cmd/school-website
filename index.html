@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-look="dark" data-size="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI SEND Studio</title>
+<meta name="claude:search" content="AI SEND Studio is a curated prompt library for secondary teachers and teaching assistants: practical AI prompts for inclusive teaching, classroom support and pupil independence, copied into school-approved Microsoft Copilot. Search and filter compact prompt cards, star favourites, preview prompts with the information to add shown first, see illustrative example outputs, and open a Prompt tools drawer with Add support, Refine and Review tabs. Navy and gold school branding with an angled gold Prompt Library banner, dark and buff display options and larger text sizes.">
+<meta name="description" content="Curated AI prompts for inclusive teaching, classroom support and pupil independence, for use in school-approved Microsoft Copilot.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="stylesheet" href="css/styles.css">
+<script src="data/config.js"></script>
+<script src="js/prefs-early.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#library">Skip to the prompts</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="assets/logo.webp" alt="School crest" width="56" height="56">
+    <div class="brand">
+      <div class="brand-row">
+        <h1 class="site-title">AI SEND Studio</h1>
+        <span class="banner">Prompt Library</span>
+      </div>
+      <p class="tagline">Adapt the resource. Keep the ambition.</p>
+    </div>
+    <div class="header-actions">
+      <button class="header-link" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
+      <a class="copilot-btn" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <button class="icon-btn settings-btn" type="button" data-open="prefs" aria-haspopup="dialog" aria-label="Display preferences" data-tip="Display preferences"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="library" class="wrap" tabindex="-1">
+  <details class="safety">
+    <summary><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Safeguarding: approved Copilot only, no identifiable pupil details, check every output.</span></summary>
+    <ul>
+      <li>Use only school-approved Microsoft Copilot while signed in with your school account.</li>
+      <li>Describe the need, not the child. Do not include identifiable pupil information.</li>
+      <li>Before uploading lesson materials, check for names, confidential notes, identifying details and other information that must not be shared.</li>
+      <li>Review all AI-generated content for accuracy, suitability and educational value before using it with pupils.</li>
+    </ul>
+  </details>
+
+  <section class="toolbar" aria-label="Search and filter prompts">
+    <div class="search-row">
+      <div class="search">
+        <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="sr-only" for="search">Search prompts</label>
+        <input id="search" type="search" placeholder="Search prompts, e.g. vocabulary, MWBs, handwriting, stuck…" autocomplete="off" spellcheck="false" aria-describedby="search-hint">
+        <button class="clear-search" id="clear-search" type="button" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <kbd class="kbd" id="search-hint" aria-label="Keyboard shortcut: Control K">Ctrl K</kbd>
+      </div>
+      <button class="btn tools-btn" type="button" data-open="tools-drawer" aria-haspopup="dialog"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7M17 4v4M14 16v4"/></svg>Prompt tools</button>
+    </div>
+    <div class="filter-row">
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <button class="chip starred-filter" id="starred-filter" type="button" aria-pressed="false"><svg class="i star-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Starred</button>
+      <p class="count" id="count"></p>
+      <button class="text-btn" id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+  </section>
+
+  <!-- In focus: configured in data/in-focus.js; hidden unless enabled -->
+  <section class="in-focus" id="in-focus" aria-labelledby="in-focus-title" hidden>
+    <p class="in-focus-label" id="in-focus-label"></p>
+    <h2 id="in-focus-title"></h2>
+    <p class="in-focus-desc" id="in-focus-desc"></p>
+    <ul class="in-focus-list" id="in-focus-list"></ul>
+  </section>
+
+  <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
+    <h2 id="recent-title">Recently used</h2>
+    <ul class="recent-list" id="recent-list"></ul>
+  </section>
+
+  <h2 class="sr-only">Prompts</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h2 class="empty-title">No prompts match</h2>
+    <p id="empty-msg">Try a broader word, such as vocabulary, steps or assessment.</p>
+    <button class="btn" id="empty-clear" type="button">Clear search and filters</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="credit">Designed &amp; developed by Dan Walker<br>Embrace MAT Digital Strategy Team</p>
+    <p class="footer-links">
+      <button class="text-btn" type="button" data-open="about" aria-haspopup="dialog">About Studio</button>
+      <button class="text-btn" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
+      <span>Version <span data-version>1.0</span></span>
+    </p>
+  </div>
+</footer>
+
+<!-- Prompt tools drawer -->
+<dialog class="drawer" id="tools-drawer" aria-labelledby="tools-title">
+  <div class="dialog-head">
+    <h2 id="tools-title">Prompt tools</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close prompt tools"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="drawer-intro">Already have a response in Copilot? Copy a tool and send it as your next message.</p>
+  <div class="tabs" role="tablist" aria-label="Prompt tools" id="tool-tabs"></div>
+  <div id="tool-panels"></div>
+</dialog>
+
+<!-- Display preferences -->
+<dialog class="panel prefs" id="prefs" aria-labelledby="prefs-title">
+  <div class="dialog-head">
+    <h2 id="prefs-title">Display preferences</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close display preferences"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <fieldset>
+      <legend>Appearance</legend>
+      <div class="options" id="look-options"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Text size</legend>
+      <div class="options">
+        <label class="opt"><input type="radio" name="size" value="default"><span>Default</span></label>
+        <label class="opt"><input type="radio" name="size" value="large"><span>Large</span></label>
+        <label class="opt"><input type="radio" name="size" value="xl"><span>Extra large</span></label>
+      </div>
+    </fieldset>
+    <div class="prefs-row">
+      <button class="btn" id="reset-prefs" type="button">Reset preferences</button>
+    </div>
+    <fieldset class="history">
+      <legend>Saved on this browser</legend>
+      <p class="hint">Useful on shared school computers.</p>
+      <div class="confirm-group" data-clear="stars">
+        <button class="btn" type="button" data-clear-start>Clear starred prompts</button>
+        <span class="confirm" hidden><span class="confirm-text"></span><button class="btn danger" type="button" data-clear-confirm>Clear</button><button class="btn" type="button" data-clear-cancel>Cancel</button></span>
+      </div>
+      <div class="confirm-group" data-clear="recent">
+        <button class="btn" type="button" data-clear-start>Clear recently used</button>
+        <span class="confirm" hidden><span class="confirm-text"></span><button class="btn danger" type="button" data-clear-confirm>Clear</button><button class="btn" type="button" data-clear-cancel>Cancel</button></span>
+      </div>
+    </fieldset>
+  </div>
+</dialog>
+
+<!-- Embrace AI Charter -->
+<dialog class="panel charter" id="charter" aria-labelledby="charter-title">
+  <div class="dialog-head">
+    <h2 id="charter-title">Embrace AI Charter</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close Embrace AI Charter"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <p class="principle">Human intelligence first. Artificial intelligence with purpose.</p>
+    <p class="charter-intro">The four pillars of the Embrace AI Charter are connected principles that underpin every part of AI SEND Studio. Together, they support purposeful, safe and inclusive AI use in everyday teaching practice.</p>
+    <ol class="pillars">
+      <li class="pillar p1">
+        <h3><span class="num" aria-hidden="true">1</span>Protect thinking</h3>
+        <p class="pillar-lead">AI should strengthen learning without replacing the thinking through which learning happens.</p>
+        <p><strong>In AI SEND Studio:</strong> Adaptation prompts preserve learning objectives, essential subject vocabulary and intellectual challenge. Scaffolding supports access while encouraging pupils to think independently.</p>
+      </li>
+      <li class="pillar p2">
+        <h3><span class="num" aria-hidden="true">2</span>Keep judgement human</h3>
+        <p class="pillar-lead">Professional expertise, critical evaluation and accountability remain central.</p>
+        <p><strong>In AI SEND Studio:</strong> Staff remain responsible for checking accuracy, bias, suitability and educational value. Review tools identify potential issues and decisions requiring professional judgement.</p>
+      </li>
+      <li class="pillar p3">
+        <h3><span class="num" aria-hidden="true">3</span>Safeguarding first</h3>
+        <p class="pillar-lead">Use approved tools, protect personal information and respond responsibly to risks.</p>
+        <p><strong>In AI SEND Studio:</strong> Staff are directed to school-approved Copilot. Prompts are designed to work without identifiable pupil information and safeguarding guidance encourages staff to check materials before uploading them.</p>
+      </li>
+      <li class="pillar p4">
+        <h3><span class="num" aria-hidden="true">4</span>Share the benefit</h3>
+        <p class="pillar-lead">Improve access, reduce unnecessary workload and build capability for all.</p>
+        <p><strong>In AI SEND Studio:</strong> A curated library supports teachers and teaching assistants, improves access to learning and encourages effective, responsible practice across different subjects and roles.</p>
+      </li>
+    </ol>
+    <div class="charter-foot">
+      <p class="closing">From charter to everyday classroom practice.</p>
+      <a class="text-link" id="charter-full" href="#" target="_blank" rel="noopener noreferrer" hidden>Read the full charter<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</dialog>
+
+<!-- About Studio -->
+<dialog class="panel about" id="about" aria-labelledby="about-title">
+  <div class="dialog-head">
+    <h2 id="about-title">From charter to classroom</h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close About Studio"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <p>AI SEND Studio brings the principles of the Embrace AI Charter into everyday teaching practice through carefully curated AI prompts that support inclusive teaching, effective classroom support and pupil independence.</p>
+    <p>Developed to help teachers and teaching assistants reduce unnecessary workload, improve adaptive teaching and keep professional judgement at the heart of AI use.</p>
+    <div class="creator">
+      <span class="monogram" aria-hidden="true">DW</span>
+      <p><strong>Dan Walker</strong><br>Creator &amp; developer<br>Embrace MAT Digital Strategy Team</p>
+    </div>
+    <p class="principle small">Human intelligence first. Artificial intelligence with purpose.</p>
+    <p class="hint">Version <span data-version>1.0</span>. Display preferences, starred prompts and recent prompt history are stored on this browser. AI SEND Studio does not collect pupil information or send your search queries or prompt content to external services. The service that hosts the website may keep ordinary access logs.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden>
+  <svg class="i tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  <div class="toast-body">
+    <p class="toast-title" id="toast-title">Prompt copied</p>
+    <p class="toast-name" id="toast-name"></p>
+    <a class="toast-link" id="toast-copilot" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <button class="icon-btn close" id="toast-close" type="button" aria-label="Dismiss notification"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></div>
+<div class="sr-only" id="alert" role="alert" aria-atomic="true"></div>
+
+<noscript><p class="noscript">AI SEND Studio needs JavaScript switched on to show the prompt library.</p></noscript>
+
+<script src="data/prompts.js"></script>
+<script src="data/tools.js"></script>
+<script src="data/in-focus.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
