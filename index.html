@@ -217,17 +217,58 @@
   </div>
 </dialog>
 
-<div class="toast" id="toast" hidden>
-  <svg class="i tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-  <div class="toast-body">
-    <p class="toast-title" id="toast-title">Prompt copied</p>
-    <p class="toast-name" id="toast-name"></p>
-    <a class="toast-link" id="toast-copilot" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span></a>
+<!-- Welcome: shown on a first visit only (remembered in localStorage) -->
+<dialog class="welcome animated" id="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-inner">
+    <h2 class="welcome-title" id="welcome-title">Welcome to the AI SEND Studio</h2>
+    <div class="welcome-boxes">
+      <section class="glass-box" aria-labelledby="wb-charter">
+        <h3 id="wb-charter">Embrace MAT AI Charter</h3>
+        <ol class="welcome-pillars">
+          <li>Protect thinking</li>
+          <li>Keep judgement human</li>
+          <li>Safeguarding first</li>
+          <li>Share the benefit</li>
+        </ol>
+      </section>
+      <section class="glass-box" aria-labelledby="wb-safe">
+        <h3 id="wb-safe"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Safeguarding first</h3>
+        <p>Use Microsoft Copilot with your school account. Never share identifiable pupil information. Check materials before uploading and review every AI-generated output.</p>
+      </section>
+      <section class="glass-box principle-box" aria-labelledby="wb-principle">
+        <h3 id="wb-principle">Our guiding principle</h3>
+        <img class="welcome-crest" src="assets/logo.webp" alt="" width="72" height="72">
+        <p class="welcome-principle">Human intelligence first.<br>Artificial intelligence with purpose.</p>
+      </section>
+    </div>
+    <button class="btn-primary welcome-enter" id="welcome-enter" type="button" data-autofocus>Enter The AI SEND Studio</button>
   </div>
-  <button class="icon-btn close" id="toast-close" type="button" aria-label="Dismiss notification"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<!-- Prompt copied: opens only after the clipboard has confirmed the copy -->
+<dialog class="copied animated" id="copied" aria-labelledby="copied-title">
+  <div class="rainbow">
+    <div class="copied-inner">
+      <svg class="success-tick" aria-hidden="true" viewBox="0 0 52 52"><circle class="tick-ring" cx="26" cy="26" r="23"/><path class="tick-mark" d="M15 27l7.5 7.5L37.5 19"/></svg>
+      <h2 class="copied-title" id="copied-title">Prompt copied</h2>
+      <div class="copied-actions">
+        <button class="btn copied-stay" type="button" data-close>Stay here</button>
+        <a class="btn-primary copied-go" data-copilot data-autofocus href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Copy failure notice -->
+<div class="toast is-error" id="toast" role="alert" hidden>
+  <svg class="i tick" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+  <div class="toast-body">
+    <p class="toast-title" id="toast-title"></p>
+    <p class="toast-name" id="toast-name"></p>
+  </div>
+  <button class="icon-btn close" id="toast-close" type="button" aria-label="Dismiss message"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></div>
-<div class="sr-only" id="alert" role="alert" aria-atomic="true"></div>
 
 <noscript><p class="noscript">AI SEND Studio needs JavaScript switched on to show the prompt library.</p></noscript>
 

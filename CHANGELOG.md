@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0 (December 2026), welcome and copy confirmation
+
+- Welcome dialog on a first visit: "Welcome to the AI SEND Studio", three glass boxes (Embrace MAT AI Charter, Safeguarding first, Our guiding principle with the school crest) and an "Enter The AI SEND Studio" button. Dismissal is remembered on the browser (`ass-welcomed` in localStorage); Escape also dismisses it.
+- The small "Prompt copied" notice is replaced by a centred dialog with an animated tick, an animated rainbow border and glow, "Stay here" and "Open school Copilot ↗". It opens only after the clipboard confirms the copy, never closes by itself, and is used by every copy action (cards, Recently used and Prompt tools).
+- If copying fails, an error notice (role="alert") explains what happened and the prompt is opened and selected for manual copying. The success dialog is not shown.
+- Buttons shrink slightly (to 97%) while pressed, with smooth hover, focus and press transitions.
+- Corner radii now come from shared CSS custom properties, with nested corners concentric (outer radius = inner radius + gap).
+- Reduced-motion settings switch off the dialog, tick, rainbow and press animations.
+
 ## 1.0 (December 2026), later changes made in the preview
 
 - Header stays at the top of the page. Once you scroll, it shrinks and becomes frosted glass (falls back to solid navy where the browser can't blur).

@@ -21,6 +21,6 @@ window.ASS_CONFIG = {
   // How many recently copied prompts to remember on each browser (prompt ids only).
   recentLimit: 4,
 
-  // Seconds the "Prompt copied" notification stays on screen.
+  // Seconds the "Couldn't copy" error notice stays on screen. (The "Prompt copied" dialog never closes by itself.)
   toastSeconds: 8
 };

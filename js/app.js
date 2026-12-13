@@ -21,7 +21,8 @@
   var RECENT_LIMIT = CONFIG.recentLimit || 4;
   var LOOK_NAMES = { dark: "Dark", buff: "Buff", light: "Light" };
   var SIZE_NAMES = { "default": "Default", large: "Large", xl: "Extra large" };
-  var KEY = { look: "ass-look", size: "ass-size", stars: "ass-stars", recent: "ass-recent" };
+  var KEY = { look: "ass-look", size: "ass-size", stars: "ass-stars", recent: "ass-recent", welcomed: "ass-welcomed" };
+  var REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
 
   /* ---------- Icons (named in data/prompts.js) ---------- */
@@ -76,7 +77,6 @@
     clearTimeout(announceTimer);
     announceTimer = setTimeout(function () { el.textContent = msg; }, 80);
   }
-  function alertMsg(msg) { var el = $("alert"); el.textContent = ""; setTimeout(function () { el.textContent = msg; }, 80); }
 
   /* ---------- State ---------- */
   var state = {
@@ -315,12 +315,11 @@
     return Promise.resolve(legacyCopy(text));
   }
 
+  /* Copy failure notice (role="alert"). Success is shown in the "Prompt copied" dialog instead. */
   var toastTimer, toastHold = false;
-  function showToast(title, name, isError) {
+  function showError(title, message) {
     $("toast-title").textContent = title;
-    $("toast-name").textContent = name;
-    $("toast-copilot").hidden = !!isError;
-    $("toast").classList.toggle("is-error", !!isError);
+    $("toast-name").textContent = message;
     $("toast").hidden = false;
     scheduleToastHide();
   }
@@ -329,6 +328,14 @@
     toastTimer = setTimeout(function () { if (!toastHold) $("toast").hidden = true; }, (CONFIG.toastSeconds || 8) * 1000);
   }
   function hideToast() { clearTimeout(toastTimer); $("toast").hidden = true; }
+
+  /* "Prompt copied" dialog, shared by every copy action */
+  function showCopied(opener) {
+    hideToast();
+    var d = $("copied");
+    if (d.open) { d.classList.remove("is-closing"); return; }
+    openDialog("copied", opener);
+  }
 
   function setPreview(pid, open) {
     state.open[pid] = open;
@@ -352,9 +359,9 @@
         }
         var inRecent = btn && btn.closest("#recent-list");
         renderRecent();
-        if (inRecent) { var again = document.querySelector('#recent-list [data-copy="' + id + '"]'); if (again) again.focus(); }
-        showToast("Prompt copied", p.title, false);
-        announce("Prompt copied: " + p.title + ". Paste it into Copilot and replace the text in square brackets.");
+        var opener = btn;
+        if (inRecent) opener = document.querySelector('#recent-list [data-copy="' + id + '"]') || $("search");
+        showCopied(opener);
       } else {
         // Show the prompt and select it so it can be copied with the keyboard.
         if (!$("pt-" + id)) { clearAll(); }
@@ -368,30 +375,51 @@
           sel.removeAllRanges();
           sel.addRange(r);
         }
-        var keys = IS_MAC ? "Cmd + C" : "Ctrl + C";
-        showToast("Couldn’t copy automatically", "The prompt is open and selected. Press " + keys + " to copy it.", true);
-        alertMsg("Copy failed. The prompt for " + p.title + " is open and selected. Press " + (IS_MAC ? "Command" : "Control") + " C to copy it.");
+        showError("Couldn’t copy automatically", "The prompt for " + p.title + " is open and selected. Press " + (IS_MAC ? "Cmd + C" : "Ctrl + C") + " to copy it.");
       }
     });
   }
 
-  /* ---------- Dialogs (native dialog: Escape closes and focus stays inside) ---------- */
+  /* ---------- Dialogs (native dialog: focus stays inside; Escape closes) ----------
+     Dialogs with the "animated" class play a short exit animation before closing. */
   var openers = {};
   function openDialog(id, opener) {
     var d = $(id);
     if (!d || d.open) return;
     openers[id] = opener || document.activeElement;
     if (id === "prefs") { syncPrefs(); resetConfirms(); }
+    d.classList.remove("is-closing");
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-    var first = d.querySelector(".dialog-head .close");
-    if (first) first.focus();
+    var first = d.querySelector("[data-autofocus]") || d.querySelector(".dialog-head .close");
+    if (first) first.focus({ preventScroll: true });
+    d.scrollTop = 0; // long dialogs (e.g. welcome on a phone) open at their heading
   }
-  function closeDialog(d) { if (!d.open) return; if (typeof d.close === "function") d.close(); else { d.removeAttribute("open"); restoreFocus(d); } }
-  function restoreFocus(d) { var o = openers[d.id]; if (o && document.contains(o) && o.focus) o.focus(); }
+  function finishClose(d) {
+    d.classList.remove("is-closing");
+    if (typeof d.close === "function") d.close(); else { d.removeAttribute("open"); restoreFocus(d); }
+  }
+  function closeDialog(d) {
+    if (!d.open || d.classList.contains("is-closing")) return;
+    if (d.id === "welcome") store.setRaw(KEY.welcomed, "1");
+    if (!d.classList.contains("animated") || REDUCED.matches) { finishClose(d); return; }
+    d.classList.add("is-closing");
+    var done = false;
+    var end = function () { if (done) return; done = true; finishClose(d); };
+    d.addEventListener("animationend", function h(e) { if (e.target === d) { d.removeEventListener("animationend", h); end(); } });
+    setTimeout(end, 400); // safety net if the animation does not run
+  }
+  function restoreFocus(d) {
+    var o = openers[d.id];
+    if (d.id === "welcome") o = $("search");
+    if (o && document.contains(o) && o.focus) o.focus();
+  }
   all("dialog").forEach(function (d) {
     d.addEventListener("close", function () { restoreFocus(d); });
+    d.addEventListener("cancel", function (e) { // Escape
+      if (d.classList.contains("animated")) { e.preventDefault(); closeDialog(d); }
+    });
     d.addEventListener("click", function (e) {
-      if (e.target === d) closeDialog(d); // a click on the backdrop
+      if (e.target === d && d.id !== "welcome") closeDialog(d); // a click on the backdrop
       else if (e.target.closest("[data-close]")) closeDialog(d);
     });
   });
@@ -400,6 +428,9 @@
     var o = e.target.closest("[data-open]");
     if (o) openDialog(o.getAttribute("data-open"), o);
   });
+  // Choosing "Open school Copilot" in the copied dialog opens Copilot in a new tab and closes the dialog.
+  $("copied").querySelector(".copied-go").addEventListener("click", function () { closeDialog($("copied")); });
+  $("welcome-enter").addEventListener("click", function () { closeDialog($("welcome")); });
 
   /* ---------- Display preferences ---------- */
   function renderLookOptions() {
@@ -579,14 +610,14 @@
         cp.innerHTML = svg(TICK);
         cp.classList.add("is-done");
         setTimeout(function () { cp.innerHTML = svg(COPY); cp.classList.remove("is-done"); }, 1600);
-        announce("Copied: " + tool.title + ". Paste it into Copilot as your next message.");
+        showCopied(cp);
       } else {
         var tid2 = sec.id + "-" + tool.id;
         var tx = $("tx-" + tid2);
         tx.classList.add("is-full");
         var r = document.createRange(); r.selectNodeContents(tx);
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-        alertMsg("Copy failed. The wording for " + tool.title + " is selected. Press " + (IS_MAC ? "Command" : "Control") + " C to copy it.");
+        showError("Couldn’t copy automatically", "The wording for " + tool.title + " is shown and selected. Press " + (IS_MAC ? "Cmd + C" : "Ctrl + C") + " to copy it.");
       }
     });
   });
@@ -649,4 +680,9 @@
   renderRecent();
   renderFocus();
   renderTools();
+
+  /* First visit: show the welcome dialog once */
+  var welcomed = null;
+  try { welcomed = localStorage.getItem(KEY.welcomed); } catch (e) { welcomed = null; }
+  if (!welcomed) openDialog("welcome");
 })();

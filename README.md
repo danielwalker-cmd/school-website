@@ -212,9 +212,15 @@ Give IT the whole folder (or the ZIP). It can be served by any web server that s
 
 ---
 
+## Welcome dialog and copy confirmation
+
+- **Welcome dialog:** shown once per browser. The wording is in `index.html` (search for `id="welcome"`). To see it again on a computer, clear the site's data in the browser, or remove `ass-welcomed` from local storage.
+- **"Prompt copied" dialog:** opens after every successful copy. Its wording is in `index.html` (`id="copied"`), and the Copilot link uses `copilotUrl` from `data/config.js`.
+- **Styling:** both dialogs are near the end of `css/styles.css`. Corner radii are set once at the top of the file (`--r-control`, `--r-card`, `--r-panel` and so on). Nested corners follow "outer radius = inner radius + gap", so change the base values rather than individual radii.
+
 ## Privacy and security
 
-- Display preferences, starred prompts and recent prompt history are stored on this browser only (in local storage), as prompt ids rather than copied text.
+- Display preferences, starred prompts, recent prompt history and whether the welcome dialog has been seen are stored on this browser only (in local storage), as prompt ids rather than copied text.
 - AI SEND Studio does not collect pupil information or send search queries, copied prompts or preferences to external services. Its code makes no network requests other than loading its own files.
 - The hosting provider may keep ordinary access logs (for example IP addresses and page requests), as for any website.
 - No third-party scripts, fonts, cookies or analytics are used.
