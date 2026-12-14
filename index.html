@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI SEND Studio</title>
-<meta name="claude:search" content="AI SEND Studio is a curated prompt library for secondary teachers and teaching assistants: practical AI prompts for inclusive teaching, classroom support and pupil independence, copied into school-approved Microsoft Copilot. Search and filter compact prompt cards, star favourites, preview prompts with the information to add shown first, see illustrative example outputs, and open a Prompt tools drawer with Add support, Refine and Review tabs. Navy and gold school branding with an angled gold Prompt Library banner, dark and buff display options and larger text sizes.">
+<meta name="claude:search" content="AI SEND Studio is a curated prompt library for secondary teachers and teaching assistants: practical AI prompts for inclusive teaching, classroom support and pupil independence, copied into school-approved Microsoft Copilot. Search and filter compact prompt cards, star favourites, preview prompts with the information to add shown first, see illustrative example outputs, and open a Prompt tools drawer with Add support, Refine and Review tabs. A shield button opens safeguarding guidance, a ? button starts a short help tour, and an Admin switch changes the site into the AI Admin Assistant with its own prompts in a pink lemonade gradient. Navy and gold school branding with an angled gold Prompt Library banner, dark and buff display options and larger text sizes.">
 <meta name="description" content="Curated AI prompts for inclusive teaching, classroom support and pupil independence, for use in school-approved Microsoft Copilot.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/logo.webp" type="image/webp">
 <link rel="stylesheet" href="css/styles.css">
+<!-- Settings and saved display preferences load first, so the page draws in the right theme. -->
 <script src="data/config.js"></script>
 <script src="js/prefs-early.js"></script>
 </head>
@@ -20,30 +21,25 @@
     <div class="brand-group">
       <img class="logo" src="assets/logo.webp" alt="School crest" width="56" height="56">
       <div class="brand">
-        <h1 class="site-title">AI SEND Studio</h1>
-        <p class="tagline">Adapt the resource. Keep the ambition.</p>
+        <h1 class="site-title"><span class="only-classroom">AI SEND Studio</span><span class="only-admin" data-admin-title>AI Admin Assistant</span></h1>
+        <p class="tagline"><span class="only-classroom">Adapt the resource. Keep the ambition.</span><span class="only-admin" data-admin-tagline>Draft it quickly. Keep your judgement.</span></p>
       </div>
     </div>
     <span class="banner header-banner">Prompt Library</span>
     <div class="header-actions">
       <button class="header-link" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
       <a class="copilot-btn" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <span class="header-tools">
+        <button class="safe-btn" type="button" data-open="safeguarding" aria-haspopup="dialog"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Safeguarding</span></button>
+        <label class="mode-switch"><input type="checkbox" id="mode-switch" role="switch"><span class="track" aria-hidden="true"><span class="thumb"></span></span><span class="mode-label">Admin<span class="sr-only"> Assistant</span></span></label>
+      </span>
+      <button class="icon-btn help-btn" type="button" id="help-btn" aria-label="Help" data-tip="Help"><span aria-hidden="true">?</span></button>
       <button class="icon-btn settings-btn" type="button" data-open="prefs" aria-haspopup="dialog" aria-label="Display preferences" data-tip="Display preferences"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="library" class="wrap" tabindex="-1">
-  <details class="safety">
-    <summary><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Safeguarding: approved Copilot only, no identifiable pupil details, check every output.</span></summary>
-    <ul>
-      <li>Use only school-approved Microsoft Copilot while signed in with your school account.</li>
-      <li>Describe the need, not the child. Do not include identifiable pupil information.</li>
-      <li>Before uploading lesson materials, check for names, confidential notes, identifying details and other information that must not be shared.</li>
-      <li>Review all AI-generated content for accuracy, suitability and educational value before using it with pupils.</li>
-    </ul>
-  </details>
-
   <section class="toolbar" aria-label="Search and filter prompts">
     <div class="search-row">
       <div class="search">
@@ -92,7 +88,8 @@
     <p class="footer-links">
       <button class="text-btn" type="button" data-open="about" aria-haspopup="dialog">About Studio</button>
       <button class="text-btn" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
-      <span>Version <span data-version>1.0</span></span>
+      <a class="text-link" data-feedback href="#" target="_blank" rel="noopener noreferrer" hidden>Suggest a prompt or give feedback<span class="sr-only"> (opens in a new tab)</span></a>
+      <span>Version <span data-version>1.2.1</span></span>
     </p>
   </div>
 </footer>
@@ -108,10 +105,28 @@
   <div id="tool-panels"></div>
 </dialog>
 
+<!-- Safeguarding: opened from the shield button in the header -->
+<dialog class="panel safeguarding" id="safeguarding" aria-labelledby="safeguarding-title">
+  <div class="dialog-head">
+    <h2 id="safeguarding-title"><span class="banner"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Safeguarding</span></h2>
+    <button class="icon-btn close" type="button" data-close aria-label="Close safeguarding"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <p class="safe-lead">Approved Copilot only, no identifiable pupil details, check every output.</p>
+    <ul class="safe-list">
+      <li>Use only school-approved Microsoft Copilot while signed in with your school account.</li>
+      <li>Describe the need, not the child. Do not include identifiable pupil information.</li>
+      <li>Before uploading lesson materials, check for names, confidential notes, identifying details and other information that must not be shared.</li>
+      <li class="only-admin">Emails and admin documents often contain personal data. Summarise them in your own words, and remove names, email addresses and contact details before pasting.</li>
+      <li>Review all AI-generated content for accuracy, suitability and educational value before using it with pupils.</li>
+    </ul>
+  </div>
+</dialog>
+
 <!-- Display preferences -->
 <dialog class="panel prefs" id="prefs" aria-labelledby="prefs-title">
   <div class="dialog-head">
-    <h2 id="prefs-title">Display preferences</h2>
+    <h2 id="prefs-title"><span class="banner">Display preferences</span></h2>
     <button class="icon-btn close" type="button" data-close aria-label="Close display preferences"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="panel-body">
@@ -121,11 +136,7 @@
     </fieldset>
     <fieldset>
       <legend>Text size</legend>
-      <div class="options">
-        <label class="opt"><input type="radio" name="size" value="default"><span>Default</span></label>
-        <label class="opt"><input type="radio" name="size" value="large"><span>Large</span></label>
-        <label class="opt"><input type="radio" name="size" value="xl"><span>Extra large</span></label>
-      </div>
+      <div class="options" id="size-options"></div>
     </fieldset>
     <div class="prefs-row">
       <button class="btn" id="reset-prefs" type="button">Reset preferences</button>
@@ -148,7 +159,7 @@
 <!-- Embrace AI Charter -->
 <dialog class="panel charter" id="charter" aria-labelledby="charter-title">
   <div class="dialog-head">
-    <h2 id="charter-title">Embrace AI Charter</h2>
+    <h2 id="charter-title"><span class="banner">Embrace AI Charter</span></h2>
     <button class="icon-btn close" type="button" data-close aria-label="Close Embrace AI Charter"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="panel-body">
@@ -202,7 +213,7 @@
 <!-- About Studio -->
 <dialog class="panel about" id="about" aria-labelledby="about-title">
   <div class="dialog-head">
-    <h2 id="about-title">From charter to classroom</h2>
+    <h2 id="about-title"><span class="banner">From charter to classroom</span></h2>
     <button class="icon-btn close" type="button" data-close aria-label="Close About Studio"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="panel-body">
@@ -212,13 +223,14 @@
       <span class="monogram" aria-hidden="true">DW</span>
       <p><strong>Dan Walker</strong><br>Creator &amp; developer<br>Embrace MAT Digital Strategy Team</p>
     </div>
+    <p data-feedback-wrap hidden>Have an idea for a prompt, or something to improve? <a class="text-link" data-feedback href="#" target="_blank" rel="noopener noreferrer">Suggest a prompt or give feedback<span class="sr-only"> (opens in a new tab)</span></a>.</p>
     <p class="principle small">Human intelligence first. Artificial intelligence with purpose.</p>
-    <p class="hint">Version <span data-version>1.0</span>. Display preferences, starred prompts and recent prompt history are stored on this browser. AI SEND Studio does not collect pupil information or send your search queries or prompt content to external services. The service that hosts the website may keep ordinary access logs.</p>
+    <p class="hint">Version <span data-version>1.2.1</span>. Display preferences, starred prompts and recent prompt history are stored on this browser. AI SEND Studio does not collect pupil information or send your search queries or prompt content to external services. The service that hosts the website may keep ordinary access logs.</p>
   </div>
 </dialog>
 
-<!-- Welcome: shown on a first visit only (remembered in localStorage) -->
-<dialog class="welcome animated" id="welcome" aria-labelledby="welcome-title">
+<!-- Welcome: shown on a first visit only (remembered in localStorage). The data- attributes on the dialog set its behaviour; see "Dialogs" in js/app.js. -->
+<dialog class="welcome animated" id="welcome" aria-labelledby="welcome-title" data-no-backdrop-close data-remember="welcomed" data-return-focus="search">
   <div class="welcome-inner">
     <h2 class="welcome-title" id="welcome-title">Welcome to the AI SEND Studio</h2>
     <div class="welcome-boxes">
@@ -259,6 +271,23 @@
   </div>
 </dialog>
 
+<!-- Help tour: started only by the ? button in the header (see "Help tour" in js/app.js) -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-spot" id="tour-spot" aria-hidden="true"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+    <p class="tour-count" id="tour-count"></p>
+    <h2 class="tour-title" id="tour-title"></h2>
+    <p class="tour-text" id="tour-text"></p>
+    <div class="tour-actions">
+      <button class="text-btn" type="button" id="tour-skip">Skip tour</button>
+      <span class="tour-nav">
+        <button class="btn" type="button" id="tour-back">Back</button>
+        <button class="btn-primary" type="button" id="tour-next">Next</button>
+      </span>
+    </div>
+  </div>
+</div>
+
 <!-- Copy failure notice -->
 <div class="toast is-error" id="toast" role="alert" hidden>
   <svg class="i tick" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
@@ -272,9 +301,13 @@
 
 <noscript><p class="noscript">AI SEND Studio needs JavaScript switched on to show the prompt library.</p></noscript>
 
+<!-- Load order matters: data first, then js/core.js, then js/app.js last. -->
 <script src="data/prompts.js"></script>
+<script src="data/icons.js"></script>
 <script src="data/tools.js"></script>
 <script src="data/in-focus.js"></script>
+<script src="data/admin.js"></script>
+<script src="js/core.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
