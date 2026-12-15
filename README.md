@@ -6,7 +6,7 @@ AI SEND Studio is a curated collection of practical AI prompts for inclusive tea
 
 It is a static website: plain HTML, CSS and JavaScript, with no build step, accounts, database, analytics or tracking.
 
-Designed & developed by Dan Walker, Embrace MAT Digital Strategy Team. Version 1.2.1.
+Designed & developed by Dan Walker, Embrace MAT Digital Strategy Team. Version 1.4.0.
 
 ---
 
@@ -91,8 +91,8 @@ Adapt the text below ...`,
 - Put anything staff should change in `[square brackets]`. The preview highlights it.
 - Put the information staff need to add at the start, one item per paragraph, written as `Label: [example]`. These lines are shown together as "Information to add" in the preview.
 - Leave a blank line between paragraphs. Start list lines with `- ` (or `1. `, `2. ` for a sequence). Staff copy exactly what you write.
-- **Fill-in boxes:** each "Information to add" line gets a box in the preview, with the example shown faintly inside it. What staff type goes only into the prompt they copy: it is held in that open page's memory and is gone when the page is closed or reloaded. It is never saved to the browser, sent anywhere or seen by anyone else. Lines whose example starts with "Paste" or "Attach" get no box, because that happens in Copilot. Write field lines as `Label: [example]` and they work automatically.
-- **Keep the output short.** Staff often read Copilot's answer mid-lesson. End every prompt with a paragraph starting `Keep it brief:` that rules out introductions and summaries and says what to give instead (for example "the three lists only" or "a compact table"). Ask for the fewest items that do the job, one line each. The content check warns about any prompt without it.
+- **Fill-in boxes:** each "Information to add" line gets a box in the preview, with the example shown faintly inside it. What staff type goes only into the prompt they copy: it is held in that open page's memory and is gone when the page is closed or reloaded. It is never saved to the browser, sent anywhere or seen by anyone else. Lines whose example starts with "Paste" or "Attach" get no box, because that happens in Copilot. An example starting "Type or paste" gets a larger box that keeps line breaks (used for the task in Create sentence starters). Write field lines as `Label: [example]` and they work automatically.
+- **Keep the output short and good.** Staff often read Copilot's answer mid-lesson. End every prompt with a paragraph that gives the reason, then the brevity rule, then "Use UK English." For example: "I will read this mid-lesson while supporting pupils, so keep it brief: the big idea, then the table. Nothing else. Use UK English." Table and list prompts also show the shape of one answer line just before it, such as `Format each table row as: Action | Owner | Deadline`. Don't use square brackets in these templates, because brackets mark text to replace. The content check warns about any prompt without the brevity paragraph or UK English.
 - **Safeguarding reminder:** `uploadNote: true` shows "Before attaching or pasting lesson materials, remove names, confidential notes and other identifying details" in the preview. It is set per prompt, so rewording a prompt never adds or removes it by accident. The content check warns about prompts that mention pasting or attaching without `uploadNote`; set `uploadNote: false` where the reminder is deliberately not needed.
 - Keep the same `id` if the prompt keeps the same purpose. If its purpose changes completely, give it a new `id`, so people's saved stars don't point to something different.
 
@@ -158,7 +158,7 @@ The **Admin** switch in the header (liquid glass: drag it or click it) changes t
 
 - Prompts use the same fields as `data/prompts.js`. Ids must be unique across both libraries.
 - `uploadNote: true` shows the admin reminder (`noteText`) about personal data. A prompt can set its own `noteText` to give a reminder that fits it (the email, meeting and spirituality prompts do).
-- The admin prompts are: Reply to an email, Create a medium-term plan, Critical peer, Turn meeting notes into actions and Create spirituality questions. The spirituality prompt uses the school's definition and the general example questions from the staff training, and asks for two questions each for deeper meaning, purpose and connection, each with the slide to ask it on.
+- The admin prompts are: Build a lesson, Write means of participation scripts, Turn meeting notes into actions, Create spirituality questions and Critical peer. Build a lesson follows the school's lesson format (Rosenshine, Teach Like a Champion, retrieval on the title slide with answers on click, answers in the speaker notes, and an A4 reading sheet) and works best in Copilot in PowerPoint. The scripts prompt uses the 8 means of participation non-negotiables. The spirituality prompt uses the school's definition and the general example questions from the staff training, and asks for two questions each for deeper meaning, purpose and connection, each with the slide to ask it on.
 - `title`, `tagline` and `searchPlaceholder` change the header and search box. `categories` are the admin filters, and `synonyms` are admin search words.
 - `tools` is the admin Prompt tools drawer, in the same format as `data/tools.js`.
 - The colours are at "AI Admin Assistant: pink lemonade" in `css/styles.css`.
@@ -280,7 +280,7 @@ Currently set to the staff Microsoft Form. Paste the address of a feedback form 
 
 ## Header buttons: safeguarding and help
 
-- **Safeguarding** (green shield) opens the safeguarding guidance. The wording is in `index.html` (search for `id="safeguarding"`). The line marked `class="only-admin"` appears only in the AI Admin Assistant.
+- **Safeguarding** (the green shield on its own, named "Safeguarding" for screen readers and in its tooltip; it glows green on hover and keyboard focus) opens the safeguarding guidance. The wording is in `index.html` (search for `id="safeguarding"`). The line marked `class="only-admin"` appears only in the AI Admin Assistant.
 - **?** shows "Help" on hover. It starts a four-step tour: search and filters, filling in and copying, Prompt tools, then safeguarding and the Admin switch. Every step has Skip tour, and Escape also ends it. The tour never starts by itself. Its wording is in `TOUR` in `js/app.js`.
 
 ## Welcome dialog and copy confirmation

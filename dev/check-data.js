@@ -23,7 +23,7 @@ catch (e) { console.error("ERROR  " + e.message + "\n       Look for a missing c
 
 const { prompts, categories, icons, tools, focus, config, synonyms, stopWords, admin } = site;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const RETIRED = ["change-in-routine"]; // ids that must never be reused (people may still have them starred)
+const RETIRED = ["change-in-routine", "alternative-recording", "reply-email", "medium-term-plan"]; // ids that must never be reused (people may still have them starred)
 const libraries = [{ name: "prompt library", file: "data/prompts.js", prompts, categories, synonyms, tools }];
 if (admin) libraries.push({ name: "AI Admin Assistant", file: "data/admin.js", prompts: admin.prompts || [], categories: admin.categories || [], synonyms: admin.synonyms || {}, tools: admin.tools || [] });
 else warn("data/admin.js: not found, so the Admin switch is hidden.");
@@ -49,7 +49,8 @@ for (const p of prompts) {
   if (typeof p.prompt === "string") {
     if (!core.splitFields(p.prompt).fields.length) warn(`${where}: no "Information to add" lines found at the start (format "Label: [example]", one per paragraph).`);
     if (/\[[^\]]*$/m.test(p.prompt.replace(/\[[^\]\n]*\]/g, ""))) warn(`${where}: has a "[" with no closing "]" on the same line.`);
-    if (!/\n\s*Keep it brief:/.test(p.prompt)) warn(`${where}: has no "Keep it brief:" paragraph, so Copilot's answer may be long.`);
+    if (!/keep it brief:/i.test(p.prompt)) warn(`${where}: has no "…so keep it brief:" paragraph, so Copilot's answer may be long.`);
+    if (!/Use UK English\./.test(p.prompt)) warn(`${where}: does not ask for UK English, so Copilot may use US spelling.`);
     if (/attach|paste/i.test(p.prompt) && p.uploadNote === undefined)
       warn(`${where}: invites pasting or attaching but has no uploadNote. Add uploadNote: true to show the safeguarding reminder, or uploadNote: false if it is not needed.`);
   }

@@ -27,10 +27,9 @@
     </div>
     <span class="banner header-banner">Prompt Library</span>
     <div class="header-actions">
-      <button class="header-link" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
-      <a class="copilot-btn" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer">Open school Copilot<span class="sr-only"> (opens in a new tab)</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a class="copilot-btn" data-copilot href="https://copilot.cloud.microsoft" target="_blank" rel="noopener noreferrer" title="Open school Copilot"><span class="sr-only">Open school </span>Copilot<span class="sr-only"> (opens in a new tab)</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
       <span class="header-tools">
-        <button class="safe-btn" type="button" data-open="safeguarding" aria-haspopup="dialog"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Safeguarding</span></button>
+        <button class="safe-btn" type="button" data-open="safeguarding" aria-haspopup="dialog" aria-label="Safeguarding" data-tip="Safeguarding"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></button>
         <label class="mode-switch"><input type="checkbox" id="mode-switch" role="switch"><span class="track" aria-hidden="true"><span class="thumb"></span></span><span class="mode-label">Admin<span class="sr-only"> Assistant</span></span></label>
       </span>
       <button class="icon-btn help-btn" type="button" id="help-btn" aria-label="Help" data-tip="Help"><span aria-hidden="true">?</span></button>
@@ -78,6 +77,7 @@
   <div class="empty" id="empty" hidden>
     <h2 class="empty-title">No prompts match</h2>
     <p id="empty-msg">Try a broader word, such as vocabulary, steps or assessment.</p>
+    <div class="empty-more" id="empty-more" hidden></div>
     <button class="btn" id="empty-clear" type="button">Clear search and filters</button>
   </div>
 </main>
@@ -89,7 +89,7 @@
       <button class="text-btn" type="button" data-open="about" aria-haspopup="dialog">About Studio</button>
       <button class="text-btn" type="button" data-open="charter" aria-haspopup="dialog">Embrace AI Charter</button>
       <a class="text-link" data-feedback href="#" target="_blank" rel="noopener noreferrer" hidden>Suggest a prompt or give feedback<span class="sr-only"> (opens in a new tab)</span></a>
-      <span>Version <span data-version>1.2.1</span></span>
+      <span>Version <span data-version>1.4.0</span></span>
     </p>
   </div>
 </footer>
@@ -223,9 +223,10 @@
       <span class="monogram" aria-hidden="true">DW</span>
       <p><strong>Dan Walker</strong><br>Creator &amp; developer<br>Embrace MAT Digital Strategy Team</p>
     </div>
+    <p><button class="text-btn" type="button" data-open="charter" aria-haspopup="dialog">Read the Embrace AI Charter</button></p>
     <p data-feedback-wrap hidden>Have an idea for a prompt, or something to improve? <a class="text-link" data-feedback href="#" target="_blank" rel="noopener noreferrer">Suggest a prompt or give feedback<span class="sr-only"> (opens in a new tab)</span></a>.</p>
     <p class="principle small">Human intelligence first. Artificial intelligence with purpose.</p>
-    <p class="hint">Version <span data-version>1.2.1</span>. Display preferences, starred prompts and recent prompt history are stored on this browser. AI SEND Studio does not collect pupil information or send your search queries or prompt content to external services. The service that hosts the website may keep ordinary access logs.</p>
+    <p class="hint">Version <span data-version>1.4.0</span>. Display preferences, starred prompts and recent prompt history are stored on this browser. AI SEND Studio does not collect pupil information or send your search queries or prompt content to external services. The service that hosts the website may keep ordinary access logs.</p>
   </div>
 </dialog>
 

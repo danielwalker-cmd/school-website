@@ -174,7 +174,9 @@
       var id = "f-" + p.id + "-" + i, v = vals[i] || "";
       if (v.trim()) any = true;
       return '<div class="fill"><label class="fill-label" for="' + id + '">' + esc(f.label) + "</label>" +
-        '<input class="fill-input" id="' + id + '" type="text" data-fill="' + p.id + '" data-i="' + i + '" value="' + esc(v) + '" placeholder="' + esc(f.example) + '" autocomplete="off" aria-describedby="fh-' + p.id + '"></div>';
+        (f.multiline
+          ? '<textarea class="fill-input" id="' + id + '" rows="3" data-fill="' + p.id + '" data-i="' + i + '" placeholder="' + esc(f.example) + '" aria-describedby="fh-' + p.id + '">' + esc(v) + "</textarea>"
+          : '<input class="fill-input" id="' + id + '" type="text" data-fill="' + p.id + '" data-i="' + i + '" value="' + esc(v) + '" placeholder="' + esc(f.example) + '" autocomplete="off" aria-describedby="fh-' + p.id + '">') + "</div>";
     }).join("");
     return '<div class="fields"><p class="fields-label">Information to add</p>' + rows +
       '<div class="fill-foot"><p class="fill-hint" id="fh-' + p.id + '">Your answers go into the prompt you copy. They are not saved or shared. Describe the need, not the child.</p>' +
@@ -258,6 +260,7 @@
     $("empty").hidden = n > 0;
     $("empty-clear").hidden = !total;
     $("empty").querySelector(".empty-title").textContent = total ? "No prompts match" : "Prompts didn’t load";
+    var elsewhere = n ? "" : renderEmptyMore();
     if (!n) {
       var em;
       if (!total) em = "The prompt library didn’t load. Refresh the page, and if this keeps happening, tell whoever looks after AI SEND Studio.";
@@ -266,7 +269,38 @@
       else em = "No prompts match these filters.";
       $("empty-msg").textContent = em;
     }
-    if (announceIt) announce(n ? msg : "No prompts match. " + $("empty-msg").textContent);
+    if (announceIt) announce(n ? msg : "No prompts match. " + $("empty-msg").textContent + elsewhere);
+  }
+
+  /* Empty search: offer matches from the other library, and a way to suggest a missing prompt.
+     Returns a sentence for screen readers ("" if the other library has no matches). */
+  function renderEmptyMore() {
+    var more = $("empty-more"), html = "", said = "";
+    if (state.query.trim() && M.prompts.length) {
+      Object.keys(MODES).forEach(function (k) {
+        var m = MODES[k];
+        if (m === M) return;
+        var hits = m.search.filter(m.prompts, state.query).length;
+        if (!hits) return;
+        var label = "Show " + hits + " matching prompt" + (hits === 1 ? "" : "s") + " in " + m.name;
+        html += '<button class="btn-primary" type="button" data-show-mode="' + k + '">' + esc(label) + "</button>";
+        said = " " + hits + " matching in " + m.name + ".";
+      });
+      if (FEEDBACK_ON) html += '<p class="empty-suggest">' + svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>') +
+        '<span>Can’t find what you need?</span><a href="' + esc(CONFIG.feedbackUrl) + '" target="_blank" rel="noopener noreferrer">Suggest a prompt<span class="sr-only"> (opens in a new tab)</span>' +
+        svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + "</a></p>";
+    }
+    more.innerHTML = html;
+    more.hidden = !html;
+    return said;
+  }
+  function showInOtherLibrary(k) {
+    var q = state.query;
+    useMode(k);
+    state.query = q;
+    $("search").value = q;
+    renderGrid(true);
+    $("search").focus();
   }
 
   function renderRecent() {
@@ -592,6 +626,10 @@
     on("clear-search", "click", clearSearch);
     on("clear-filters", "click", clearAllFromButton);
     on("empty-clear", "click", clearAllFromButton);
+    on("empty-more", "click", function (e) {
+      var b = e.target.closest("[data-show-mode]");
+      if (b) showInOtherLibrary(b.getAttribute("data-show-mode"));
+    });
     on("filters", "click", function (e) {
       var b = e.target.closest("[data-cat]");
       if (!b) return;
@@ -826,8 +864,8 @@
     { target: ".toolbar", title: "Find a prompt", text: "Search, or use the filters. Star the prompts you use most and they are saved on this browser." },
     { target: "#grid .card", title: "Fill in, copy, then paste", text: "Open Preview and type your details into the boxes: Copy prompt includes them. They are not saved, and nobody else sees them. Anything left as [highlighted text] can be filled in Copilot." },
     { target: ".tools-btn", title: "Improve an answer", text: "Already have a response in Copilot? Prompt tools add support, refine it or review it." },
-    { target: ".safe-btn, .mode-switch", title: "Safeguarding and Admin", text: "Safeguarding guidance is always here. The Admin switch changes to the AI Admin Assistant prompts.",
-      feedbackText: " Ideas or problems? Use “Suggest a prompt or give feedback” at the bottom of the page." }
+    { target: ".safe-btn, .mode-switch", title: "Safeguarding and Admin", text: "Safeguarding guidance is always here. The Admin switch changes to the AI Admin Assistant prompts. The Embrace AI Charter is at the bottom of the page.",
+      feedbackText: " So is “Suggest a prompt or give feedback”, for ideas or problems." }
   ];
   var tour = { steps: [], i: 0, opener: null };
   /* The visible elements a step points at (a step can name several, e.g. ".safe-btn, .mode-switch") */

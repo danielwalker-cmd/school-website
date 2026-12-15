@@ -33,13 +33,13 @@
     return { fields: fields, paras: paras };
   }
 
-  /* "Year group: [Year 9]" -> { label: "Year group", example: "Year 9", fillable: true }.
+  /* "Year group: [Year 9]" -> { label: "Year group", example: "Year 9", fillable: true, multiline: false }.
      Fields that ask staff to paste or attach something ("[Paste the task here]") are done in
-     Copilot, so they get no box on the site. */
+     Copilot, so they get no box on the site. "[Type or paste …]" gets a larger box that keeps line breaks. */
   function parseField(line) {
     var m = /^(.+?): \[([^\]]+)\]$/.exec(line.trim());
     if (!m) return null;
-    return { label: m[1], example: m[2], fillable: !/^(paste|attach)\b/i.test(m[2]) };
+    return { label: m[1], example: m[2], fillable: !/^(paste|attach)\b/i.test(m[2]), multiline: /^type or paste\b/i.test(m[2]) };
   }
 
   /* The prompt with the staff member's answers in place of the bracketed examples.
@@ -48,7 +48,10 @@
     var parts = splitFields(text);
     if (!parts.fields.length) return text;
     var filled = parts.fields.map(function (line, i) {
-      var f = parseField(line), v = values && values[i] != null ? String(values[i]).replace(/\s+/g, " ").trim() : "";
+      var f = parseField(line), raw = values && values[i] != null ? String(values[i]) : "";
+      var v = f && f.multiline
+        ? raw.replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/[ \t]+/g, " ").trim(); }).filter(Boolean).join("\n")
+        : raw.replace(/\s+/g, " ").trim();
       return f && f.fillable && v ? f.label + ": " + v : line;
     });
     return filled.concat(parts.paras).join("\n\n");

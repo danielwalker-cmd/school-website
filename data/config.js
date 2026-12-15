@@ -3,7 +3,7 @@
   Change the values below; no other file needs editing for these settings.
 */
 window.ASS_CONFIG = {
-  version: "1.2.1",
+  version: "1.4.0",
 
   // The school-approved Copilot address. Always opens in a new tab.
   copilotUrl: "https://copilot.cloud.microsoft",

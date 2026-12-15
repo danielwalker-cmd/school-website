@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.4.0 (December 2026), prompt quality refinements
+
+Every prompt in both libraries was refined to improve answer quality without making answers longer:
+- **UK English:** every prompt asks for it, so Copilot doesn't default to US spelling.
+- **A reason for the brevity rule:** each closing paragraph says who reads the answer and when (for example "I will read this mid-lesson while supporting pupils, so keep it brief: …"), which helps Copilot make sensible choices the rule doesn't spell out.
+- **Answer templates:** the table and list prompts show the shape of one answer line (for example `Format each table row as: Barrier | Where it may arise | Adjustment | How I will know it is working`), so results are more consistent. Applies to sentence starters, the lesson briefing, vocabulary mat, mini-whiteboard and hinge questions, breaking a task into steps, helping a stuck pupil, explaining in different ways, anticipating barriers, reviewing a resource, meeting actions and spirituality questions.
+
+## 1.3.1 (December 2026), header and search polish
+
+- Safeguarding is now just the green shield (tooltip and screen-reader name "Safeguarding"), glowing green on hover and keyboard focus.
+- The Prompt Library banner sits beside the title, so the header is one row from about 1,060px wide (1,190px at Large text, 1,310px at Extra large). Narrower screens use two rows. On phones 390px and wider, the buttons fit on one row.
+- When a search finds nothing, "Can't find what you need? Suggest a prompt" is a larger highlighted panel with a button.
+
+## 1.3.0 (December 2026), lesson planning prompts and a tidier header
+
+### Prompt library
+- **Get up to speed with a lesson** is now second in the list and gives only the big idea and a key words table, to save TAs time.
+- **Create sentence starters** has a box for the task or question that keeps line breaks.
+- **Explain it in different ways** replaces Offer other ways to record: three ways to explain a topic or key concept for a pupil with a particular barrier (for example, executive functioning difficulties), each with a check question. The old id `alternative-recording` is retired.
+
+### AI Admin Assistant
+- New **Build a lesson**: a whole lesson in the school format for Copilot in PowerPoint, with the title slide carrying a retrieval quiz (last lesson, week, term, year, then a challenge) whose answers appear on click, answers and models in the speaker notes, and an A4 reading sheet.
+- New **Write means of participation scripts**: short "My instruction is…" scripts for every activity in an attached PowerPoint, using the 8 non-negotiables.
+- Removed **Reply to an email** and **Create a medium-term plan** (ids retired). The filters are now Lesson planning, Meetings, Feedback and Spirituality.
+
+### Search
+- When nothing matches, the site offers the matching prompts from the other library ("Show 1 matching prompt in AI Admin Assistant") and a "Suggest a prompt" link to the feedback form.
+
+### Header
+- The Embrace AI Charter link moved out of the header. It is in the footer and the About panel, and the help tour says where it is.
+- "Open school Copilot" is now "Copilot" (screen readers still hear the full name).
+
 ## 1.2.1 (December 2026), fixes and polish
 
 - Fixed: "In AI SEND Studio" pop-ups in the Charter were hidden for about 1.6 seconds each time they opened (the pillar animation's fade was replaying on them).

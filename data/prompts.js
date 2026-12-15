@@ -25,14 +25,20 @@
 
   Ids kept from the previous library because the purpose is the same:
     writing-scaffold (now "Create sentence starters"), simplify-text, vocabulary-mat,
-    break-down-task, adult-prompts (now "Help a pupil who's stuck"), alternative-recording,
-    review-adapted-resource. Retired ids (never reuse): change-in-routine ("Create a social story").
+    break-down-task, adult-prompts (now "Help a pupil who's stuck"), explain-differently,
+    review-adapted-resource. Retired ids (never reuse): change-in-routine ("Create a social story"),
+    alternative-recording ("Offer other ways to record").
 
-  SHORT OUTPUT
-    Staff often read Copilot's answer mid-lesson. Every prompt ends with a paragraph starting
-    "Keep it brief:" that rules out introductions and summaries and says what to give instead.
+  SHORT, HIGH-QUALITY OUTPUT
+    Staff often read Copilot's answer mid-lesson. Every prompt ends with a paragraph that gives the
+    reason first, then the brevity rule, then asks for UK English, for example:
+      "I will read this mid-lesson while supporting pupils, so keep it brief: the big idea, then
+       the table. Nothing else. Use UK English."
+    The reason helps Copilot make sensible choices the rule does not cover. Table and list prompts
+    also show the shape of one answer line just before it ("Format each table row as: Action | Owner |
+    Deadline"). Never use square brackets in these templates: brackets mark text to replace.
     Ask for the fewest items that do the job, one line each. dev/check-data.js warns if a prompt
-    has no "Keep it brief:" paragraph.
+    has no "…so keep it brief:" paragraph or does not ask for UK English.
 */
 
 window.ASS_CATEGORIES = [
@@ -87,9 +93,9 @@ window.ASS_SYNONYMS = {
   "asd": ["instructions", "checklist", "processing", "getting started"],
   "eal": ["vocabulary", "language"],
   "slcn": ["vocabulary", "language"],
-  "dyspraxic": ["dyspraxia"],
-  "handwriting": ["handwriting", "recording"],
-  "writing": ["writing", "recording"],
+  "dyspraxic": ["organisation", "checklist", "processing"],
+  "dyspraxia": ["organisation", "checklist", "processing"],
+  "writing": ["writing"],
   "reading age": ["reading age"],
   "read": ["reading"],
   "words": ["vocabulary"],
@@ -135,7 +141,7 @@ window.ASS_PROMPTS = [
     prompt:
 `Year group: [Year 8]
 
-Task or question: [Paste the task or question here]
+Task or question: [Type or paste the task or question here]
 
 Create sentence starters at three levels of support for this task:
 
@@ -147,7 +153,9 @@ Match the starters to the thinking the task needs, such as explaining, comparing
 
 Keep the same learning objective and challenge at every level. Do not give answers, arguments or conclusions: the starters help pupils express their own thinking.
 
-Keep it brief: no introduction, explanation or closing summary. Give only the three lists, with key words in bold.`,
+Format each starter as one line ending in an ellipsis, for example: One reason this happened was…
+
+Pupils will use these straight from the resource, so keep it brief: no introduction, explanation or closing summary. Give only the three lists, with key words in bold. Use UK English.`,
     example: {
       title: "Year 9 History",
       blocks: [
@@ -156,6 +164,41 @@ Keep it brief: no introduction, explanation or closing summary. Give only the th
         { label: "Some support", items: ["One significant factor was…", "This led to…", "These factors were connected because…"] },
         { label: "Minimal support", items: ["Consequently…", "Furthermore…", "This contributed to…"] },
         { label: "Explanation", kind: "note", paras: ["All three scaffolds keep the same historical question. Pupils still supply the knowledge and reasoning. The level of support changes, not the challenge."] }
+      ]
+    }
+  },
+  {
+    id: "lesson-briefing",
+    title: "Get up to speed with a lesson",
+    description: "A one-minute briefing for staff supporting in unfamiliar lessons: the big idea and the key words.",
+    icon: "cap",
+    categories: ["supporting"],
+    uploadNote: true,
+    keywords: ["ta", "teaching assistant", "learning support assistant", "lsa", "subject knowledge", "lesson briefing", "unfamiliar lesson", "unfamiliar subject", "classroom support", "key words", "vocabulary", "big idea", "supporting pupils"],
+    prompt:
+`Year group: [Year 8]
+
+Subject: [Maths]
+
+Topic: [Ratio]
+
+I am supporting pupils in this lesson and may not know the subject well. Give me a briefing I can read in under a minute, with only these two parts:
+
+- Big idea: one or two sentences on what pupils need to understand.
+- Key words: a table with two columns, Key word and Meaning. Up to 6 words, each meaning in a few plain words.
+
+If I have given only a topic, base it on the likely content without assuming the exact lesson.
+
+Format each table row as: Key word | meaning in a few plain words
+
+I will read this mid-lesson while supporting pupils, so keep it brief: the big idea, then the table. Nothing else: no introduction, examples or summary. Use UK English.
+
+Optional: [Add a specific question, describe the lesson, paste lesson content or attach a resource]`,
+    example: {
+      title: "Year 8 Maths — Ratio",
+      blocks: [
+        { label: "Big idea", paras: ["A ratio compares quantities. Equivalent ratios keep the same multiplicative relationship, like 2:3 and 4:6."] },
+        { label: "Key words (a table in Copilot)", items: ["Ratio: a comparison between two or more amounts.", "Part: one share of the total.", "Equivalent ratio: the same relationship, different numbers.", "Simplify: divide both sides by the same number.", "Scale factor: what each amount is multiplied by."] }
       ]
     }
   },
@@ -180,7 +223,7 @@ Rewrite the text below so pupils can read and understand it more easily.
 - Use a tone that suits the pupils’ age.
 - Do not invent information or leave out anything important.
 
-Keep it brief: give only the adapted text, then up to 3 one-line notes on changes that could affect meaning, so I can check them. No introduction or summary.
+I need to check the adapted text quickly before pupils use it, so keep it brief: give only the adapted text, then up to 3 one-line notes on changes that could affect meaning, so I can check them. No introduction or summary. Use UK English.
 
 Text: [Paste the text here or attach the resource]`
   },
@@ -205,7 +248,9 @@ For each term, give one line: the term in bold, a short plain-English definition
 
 Keep the correct subject terms rather than simpler alternatives. Group related words together. If lesson materials are provided, take the words from them.
 
-Keep it brief: a compact table that fits on one A4 page. No introduction or notes.
+Format each table row as: **Term** | plain-English definition | short example from this topic
+
+This will be printed for pupils to use during the lesson, so keep it brief: a compact table that fits on one A4 page. No introduction or notes. Use UK English.
 
 Optional: [Add specific vocabulary, paste lesson content or attach a resource]`
   },
@@ -230,7 +275,9 @@ Mix recall, understanding and application, and include at least one question tha
 
 Keep the curriculum challenge while keeping reading and writing to a minimum.
 
-Keep it brief: the questions first, then a short answer key with, for each question, the answer and in a few words what a likely wrong answer shows. No introduction or summary.
+Format each answer key line as: 1. Answer – a likely wrong answer shows…
+
+I will use these live in the lesson, so keep it brief: the questions first, then a short answer key with, for each question, the answer and in a few words what a likely wrong answer shows. No introduction or summary. Use UK English.
 
 Optional: [Add the learning objective, paste lesson content or attach a PowerPoint]`,
     example: {
@@ -281,7 +328,9 @@ For each question, give:
 
 Before presenting the questions, check each one: there is only one correct answer, the distractors are plausible, each distractor reveals a different misconception, and the results would help me decide whether to move on or reteach. Revise any question that fails. Do not show the check.
 
-Keep it brief: no introduction or closing summary. Write points 3–5 as one short line each, with key words in bold.`,
+Format points 3–5 like this: **Correct:** B. **A shows:** the misconception. **If many choose A:** what to do next.
+
+I will use these during the lesson to decide quickly whether to move on, so keep it brief: no introduction or closing summary. Write points 3–5 as one short line each, with key words in bold. Use UK English.`,
     example: {
       title: "Year 9 Science — Photosynthesis (1 of 6)",
       blocks: [
@@ -290,47 +339,6 @@ Keep it brief: no introduction or closing summary. Write points 3–5 as one sho
           items: ["A. Minerals absorbed from the soil", "B. Carbon dioxide taken in from the air", "C. Water absorbed through the roots"], plain: true },
         { label: "Teacher notes", kind: "teacher",
           items: ["Correct: B.", "A: thinks plants “eat” soil. Next: compare soil mass before and after growth.", "C: knows water is needed but not that carbon is built into glucose. Next: revisit the word equation."] }
-      ]
-    }
-  },
-  {
-    id: "lesson-briefing",
-    title: "Get up to speed with a lesson",
-    description: "A one-minute subject briefing for staff supporting pupils in unfamiliar lessons.",
-    icon: "cap",
-    categories: ["supporting"],
-    uploadNote: true,
-    keywords: ["ta", "teaching assistant", "learning support assistant", "lsa", "subject knowledge", "lesson briefing", "unfamiliar lesson", "unfamiliar subject", "classroom support", "explanation", "misconceptions", "examples", "supporting pupils"],
-    prompt:
-`Year group: [Year 8]
-
-Subject: [Maths]
-
-Topic: [Ratio]
-
-I am supporting pupils in this lesson and may not know the subject well. Give me a briefing I can read in under a minute.
-
-Include only:
-
-- Big idea: one or two sentences.
-- Key words: up to 5, each with a short definition.
-- Example: one worked example at the expected level.
-- Watch out for: up to 2 common misconceptions, one line each.
-- Ask pupils: 2 questions that get them thinking for themselves.
-
-If I have given only a topic, describe the likely content without assuming the exact lesson. Flag anything to check with the class teacher in one line.
-
-Keep it brief: short bullet points with key words in bold. No introduction or closing summary.
-
-Optional: [Add a specific question, describe the lesson, paste lesson content or attach a resource]`,
-    example: {
-      title: "Year 8 Maths — Ratio",
-      blocks: [
-        { label: "Big idea", paras: ["A ratio compares quantities. Equivalent ratios keep the same multiplicative relationship."] },
-        { label: "Key words", items: ["Ratio: a comparison between quantities.", "Equivalent ratio: the same relationship, different numbers.", "Scale factor: what each quantity is multiplied by."] },
-        { label: "Example", paras: ["Share £25 in the ratio 2:3. 2 + 3 = 5 parts, so each part is £5. Shares: £10 and £15."] },
-        { label: "Watch out for", items: ["Adding the same number to both parts (2:3 is not equal to 4:5)."] },
-        { label: "Ask pupils", items: ["What does each number represent?", "How many parts are there altogether?"] }
       ]
     }
   },
@@ -359,7 +367,7 @@ For each moment, give:
 
 Use a parallel example, not the exact task pupils will do next. Keep the learning objective and challenge.
 
-Keep it brief: no introduction, background or summary.
+I will glance at this just before modelling, so keep it brief: no introduction, background or summary. Use UK English.
 
 Optional: [Paste the task, describe the lesson or attach a PowerPoint]`,
     example: {
@@ -392,7 +400,9 @@ Turn this task into a short checklist that helps pupils start, organise and fini
 
 The checklist organises the task. It must not do the thinking, reasoning or decisions pupils need to practise. Keep the learning objective and challenge.
 
-Keep it brief: give only the numbered checklist, ready to print, then one line on how to reduce it as pupils become more independent.`
+Format each step as one numbered line starting with a verb, for example: 1. Underline the key words in the question.
+
+Pupils will follow this on their own, so keep it brief: give only the numbered checklist, ready to print, then one line on how to reduce it as pupils become more independent. Use UK English.`
   },
   {
     id: "adult-prompts",
@@ -419,29 +429,48 @@ For each step, give only the words I could say, in one short sentence. Then add 
 
 Do not give the answer to the task or guess why the pupil is stuck. Keep the learning objective and challenge.
 
-Keep it brief: no introduction, explanation or summary.`
+Format each step as: 1. “The words I could say.”
+
+I will use this while sitting with the pupil, so keep it brief: no introduction, explanation or summary. Use UK English.`
   },
   {
-    id: "alternative-recording",
-    title: "Offer other ways to record",
-    description: "Other ways for pupils to show their learning when recording is a barrier.",
+    id: "explain-differently",
+    title: "Explain it in different ways",
+    description: "Three ways to explain a topic or key concept so a pupil can understand it more clearly.",
     icon: "layout",
-    categories: ["literacy", "supporting"],
-    keywords: ["handwriting", "recording", "writing difficulties", "dysgraphia", "dyspraxia", "typing", "dictation", "oral response", "alternative recording", "evidence of learning", "diagrams", "accessibility"],
+    categories: ["supporting", "teaching"],
+    keywords: ["explain", "explanation", "different ways", "re-explain", "analogy", "visual", "concrete example", "small steps", "executive function", "executive functioning", "working memory", "processing", "understanding", "key concept", "misunderstanding", "adhd", "dyslexia", "autism"],
     prompt:
-`Year group: [Year 10]
+`Year group: [Year 9]
 
-Subject: [History]
+Subject: [Science]
 
-Task and learning objective: [Paste or describe here]
+Topic or key concept: [Photosynthesis]
 
-First, say in one line whether the usual way of recording is itself part of what is being taught or assessed. If it is, suggest how to scaffold that skill instead of replacing it.
+Barrier: [For example, executive functioning difficulties]
 
-Otherwise, suggest 3 other ways pupils could show their learning, such as a labelled diagram, a spoken answer, a table, bullet points or typing. For each, give one line on what the pupil produces and one line on anything important that might be lost.
+Give me 3 different ways to explain this topic or key concept so a pupil with this barrier can understand it more clearly. Use a different approach each time, such as:
 
-Keep the learning objective and challenge. Do not assume pupils need an easier task because recording is hard for them.
+- A concrete, everyday example or analogy.
+- A simple visual I could sketch, described in one line.
+- Small steps, one idea at a time.
 
-Keep it brief: no introduction or summary.`
+For each way, give only what I could say or show, in 2–3 short sentences. Then add one quick question to check the pupil has understood.
+
+Keep the correct subject terms and the same learning objective: explain the concept more clearly, not a simpler concept. If an analogy could cause a misconception, say so in a few words.
+
+Format each way as: **Approach:** what I could say or show. **Check:** one question.
+
+I will use this while sitting with the pupil, so keep it brief: no introduction, background or summary. Use UK English.`,
+    example: {
+      title: "Year 9 Science — Photosynthesis",
+      blocks: [
+        { label: "Everyday analogy", paras: ["A leaf is like a kitchen. Sunlight is the energy for the oven, and carbon dioxide and water are the ingredients. The meal it makes is glucose, and oxygen is let out like steam."] },
+        { label: "Sketch", paras: ["Draw a leaf with three arrows in (light, carbon dioxide, water) and two arrows out (glucose, oxygen)."] },
+        { label: "Small steps", items: ["1. The leaf takes in carbon dioxide and water.", "2. Light gives the energy.", "3. They are turned into glucose and oxygen."] },
+        { label: "Check", paras: ["What are the two things a leaf takes in?"] }
+      ]
+    }
   },
   {
     id: "anticipate-barriers",
@@ -468,7 +497,9 @@ For each barrier, give one line each:
 
 Adapt the lesson rather than creating a separate, easier task. Keep the learning objective, essential vocabulary and challenge. If I give only a topic, present these as possible barriers.
 
-Keep it brief: a compact table, with no introduction or summary.
+Format each table row as: Barrier | Where it may arise | Adjustment | How I will know it is working
+
+I will use this alongside my lesson plan, so keep it brief: a compact table, with no introduction or summary. Use UK English.
 
 Optional: [Describe the planned activities, paste lesson content or attach a PowerPoint]`
   },
@@ -491,6 +522,8 @@ Give only the most important issues, no more than 5, in a table: issue, why it m
 
 Do not rewrite the resource unless I ask.
 
-Keep it brief: no introduction or summary.`
+Format each table row as: Issue | Why it matters | Suggested fix
+
+I need to act on this before the resource is used, so keep it brief: no introduction or summary. Use UK English.`
   }
 ];

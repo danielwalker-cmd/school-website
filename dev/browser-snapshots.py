@@ -202,7 +202,7 @@ with sync_playwright() as pw:
         p.keyboard.press("End"); r["end"] = focus_desc(p)
         p.click('[data-tool-full="review-check-bias"]'); r["full"] = [p.get_attribute('[data-tool-full="review-check-bias"]', "aria-expanded"), p.text_content('[data-tool-full="review-check-bias"] .lbl')]
         p.keyboard.press("Escape"); p.wait_for_timeout(450); r["drawer_closed_focus"] = [p.evaluate("!document.getElementById('tools-drawer').open"), focus_desc(p)]
-        p.click(".header-link"); p.click('[popovertarget="pop-2"]'); p.keyboard.press("Escape"); p.wait_for_timeout(100)
+        p.click('.site-footer [data-open="charter"]'); p.click('[popovertarget="pop-2"]'); p.keyboard.press("Escape"); p.wait_for_timeout(100)
         r["charter_escape1"] = p.evaluate("document.getElementById('charter').open")
         p.keyboard.press("Escape"); p.wait_for_timeout(450); r["charter_escape2"] = [p.evaluate("document.getElementById('charter').open"), focus_desc(p)]
         r["copilot_links"] = p.evaluate("[...document.querySelectorAll('[data-copilot]')].map(a=>a.href)")

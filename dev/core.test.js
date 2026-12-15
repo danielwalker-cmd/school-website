@@ -16,12 +16,12 @@ const search = core.createSearch(site.prompts, site.categories, site.synonyms, s
 const ids = (q) => Array.from(search.filter(site.prompts, q), (p) => p.id);
 const ALL = Array.from(site.prompts, (p) => p.id);
 
-test("search: prompt library results recorded at version 1.1", () => {
+test("search: prompt library results recorded at version 1.3", () => {
   const expected = {
     "": ALL,
     "Mini Whiteboards": ["mini-whiteboard-questions"],
-    "adhd": ["break-down-task", "adult-prompts", "anticipate-barriers"],
-    "dyslexic": ["simplify-text"],
+    "adhd": ["break-down-task", "adult-prompts", "explain-differently", "anticipate-barriers"],
+    "dyslexic": ["simplify-text", "explain-differently"],
     "hinge questions": ["hinge-questions"],
     "diagnostic": ["hinge-questions"],
     "lesson": ALL, // "lesson" is a stop word, so only common words were typed
@@ -67,20 +67,24 @@ test("every prompt has at least one information-to-add line", () => {
   for (const p of [...site.prompts, ...site.admin.prompts]) assert.ok(core.splitFields(p.prompt).fields.length > 0, p.id);
 });
 
-test("search: AI Admin Assistant results recorded at version 1.1", () => {
+test("search: AI Admin Assistant results recorded at version 1.3", () => {
   const a = site.admin;
   const adminSearch = core.createSearch(a.prompts, a.categories, a.synonyms, site.stopWords);
   const find = (q) => Array.from(adminSearch.filter(a.prompts, q), (p) => p.id);
-  assert.deepEqual(find("email"), ["reply-email"]);
-  assert.deepEqual(find("parents"), ["reply-email"]);
-  assert.deepEqual(find("mtp"), ["medium-term-plan"]);
-  assert.deepEqual(find("scheme of work"), ["medium-term-plan"]);
+  assert.deepEqual(find("email"), [], "the email prompt was removed in 1.3");
+  assert.deepEqual(find("mop"), ["participation-scripts"]);
+  assert.deepEqual(find("my instruction is"), ["participation-scripts"]);
+  assert.deepEqual(find("build a lesson"), ["lesson-builder"]);
+  assert.deepEqual(find("retrieval"), ["lesson-builder"]);
   assert.deepEqual(find("peer"), ["critical-peer"]);
   assert.deepEqual(find("zzz"), []);
 });
 
 test("every prompt in both libraries asks for a brief answer", () => {
-  for (const p of [...site.prompts, ...site.admin.prompts]) assert.match(p.prompt, /\n\s*Keep it brief:/, p.id);
+  for (const p of [...site.prompts, ...site.admin.prompts]) {
+    assert.match(p.prompt, /, so keep it brief:/, p.id + ": a reason, then the brevity rule");
+    assert.match(p.prompt, /Use UK English\./, p.id + ": UK English");
+  }
 });
 
 test("prompt ids are unique across both libraries", () => {
@@ -99,7 +103,7 @@ test("fill-in boxes: answers replace the examples in the copied prompt", () => {
 test("fill-in boxes: paste and attach lines are left for Copilot", () => {
   assert.equal(core.parseField("Task: [Paste the task here]").fillable, false);
   assert.equal(core.parseField("Lesson: [Attach the lesson PowerPoint]").fillable, false);
-  assert.deepEqual({ ...core.parseField("Year group: [Year 9]") }, { label: "Year group", example: "Year 9", fillable: true });
+  assert.deepEqual({ ...core.parseField("Year group: [Year 9]") }, { label: "Year group", example: "Year 9", fillable: true, multiline: false });
 });
 
 test("search: new AI Admin Assistant prompts can be found", () => {
@@ -110,4 +114,12 @@ test("search: new AI Admin Assistant prompts can be found", () => {
   assert.deepEqual(find("action points"), ["meeting-actions"]);
   assert.deepEqual(find("spirituality"), ["spirituality-questions"]);
   assert.deepEqual(find("smsc"), ["spirituality-questions"]);
+});
+
+test("fill-in boxes: 'Type or paste' fields are multi-line and keep line breaks", () => {
+  const f = core.parseField("Task or question: [Type or paste the task or question here]");
+  assert.equal(f.fillable, true);
+  assert.equal(f.multiline, true);
+  const text = "Task or question: [Type or paste the task or question here]\n\nDo this.";
+  assert.equal(core.fillPrompt(text, ["Explain why\n\n  the Romans   left Britain.\n"]), "Task or question: Explain why\nthe Romans left Britain.\n\nDo this.");
 });

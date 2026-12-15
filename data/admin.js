@@ -8,34 +8,42 @@
   uploadNote: true shows the admin reminder below (noteText) in the preview. A prompt can give its
   own noteText to replace it with a reminder that fits that prompt.
   Prompt ids must be unique across BOTH libraries.
+  Retired ids (never reuse): reply-email ("Reply to an email"), medium-term-plan ("Create a medium-term plan").
 */
 window.ASS_ADMIN = {
   title: "AI Admin Assistant",
   tagline: "Draft it quickly. Keep your judgement.",
-  searchPlaceholder: "Search admin prompts, e.g. email, plan, feedback…",
+  searchPlaceholder: "Search admin prompts, e.g. lesson, meeting, spirituality…",
   noteText: "Before pasting or attaching, remove names, email addresses and other personal details.",
 
   categories: [
-    { id: "communication", label: "Communication" },
-    { id: "planning", label: "Planning" },
+    { id: "planning", label: "Lesson planning" },
+    { id: "communication", label: "Meetings" },
     { id: "feedback", label: "Feedback" },
     { id: "spirituality", label: "Spirituality" }
   ],
 
   synonyms: {
-    "emails": ["email"],
-    "parents": ["parent"],
-    "carer": ["parent"],
-    "carers": ["parent"],
-    "mtp": ["medium-term plan"],
-    "mtps": ["medium-term plan"],
-    "medium term plan": ["medium-term plan"],
-    "medium term plans": ["medium-term plan"],
-    "sow": ["scheme of work"],
-    "scheme": ["scheme of work"],
+    "mop": ["means of participation"],
+    "means": ["means of participation"],
+    "participation": ["means of participation"],
+    "instructions": ["instruction scripts"],
+    "scripts": ["instruction scripts"],
+    "cold call": ["cold call"],
+    "cold calling": ["cold call"],
+    "lesson plan": ["lesson builder"],
+    "build a lesson": ["lesson builder"],
+    "slides": ["powerpoint"],
+    "ppt": ["powerpoint"],
+    "deck": ["powerpoint"],
+    "retrieval": ["retrieval quiz"],
+    "do now": ["retrieval quiz"],
+    "tlac": ["teach like a champion"],
+    "rosenshine": ["rosenshine"],
     "peer": ["critical peer"],
     "critique": ["feedback", "critical peer"],
     "check": ["feedback", "review"],
+    "notes": ["meeting"],
     "minutes": ["meeting"],
     "meetings": ["meeting"],
     "action points": ["actions"],
@@ -51,92 +59,94 @@ window.ASS_ADMIN = {
 
   prompts: [
     {
-      id: "reply-email",
-      title: "Reply to an email",
-      description: "A clear, professional reply in your words, ready to check and send.",
-      icon: "mail",
-      categories: ["communication"],
-      uploadNote: true,
-      noteText: "Summarise the email in your own words. Don’t paste the original, or any names, email addresses or contact details.",
-      keywords: ["email", "reply", "respond", "parent", "colleague", "letter", "message", "communication", "tone", "professional", "complaint", "request"],
-      prompt:
-`Who it is from: [For example, a parent, a colleague or an external agency]
-
-What they are asking or raising: [Summarise the email in your own words, without names or personal details]
-
-What I want to say: [Your key points, for example agree, decline or suggest a meeting]
-
-Tone: [For example, warm and professional]
-
-Draft a reply to this email.
-
-- Answer what was asked, in the order it was raised.
-- Make any next steps clear: who will do what, and by when.
-- Use plain, professional language without jargon or acronyms.
-- Do not promise anything I have not mentioned or invent details. Use [square brackets] where I need to add something.
-- Write names as [Name].
-
-Keep it brief: under 150 words. Give only the email, with no subject line or notes unless I ask.`
-    },
-    {
-      id: "medium-term-plan",
-      title: "Create a medium-term plan",
-      description: "A week-by-week unit plan with knowledge, vocabulary, checks and adaptations.",
-      icon: "calendar",
+      id: "lesson-builder",
+      title: "Build a lesson",
+      description: "A whole lesson in the school format for Copilot in PowerPoint: retrieval, key words, reading, questions, tasks and writing.",
+      icon: "slides",
       categories: ["planning"],
       uploadNote: true,
-      keywords: ["medium-term plan", "mtp", "unit plan", "scheme of work", "sequencing", "curriculum", "planning", "assessment", "adaptive teaching", "vocabulary", "knowledge"],
+      noteText: "Works best in Copilot in PowerPoint (start a new presentation, then open Copilot). Check every slide and answer before teaching, and remove pupil names from anything you attach.",
+      keywords: ["lesson builder", "build a lesson", "lesson planning", "powerpoint", "slides", "retrieval quiz", "do now", "key words", "reading sheet", "comprehension questions", "cold call", "teach like a champion", "rosenshine", "pee paragraph", "speaker notes", "cover lesson"],
       prompt:
-`Year group: [Year 8]
+`Year group: [Year 10]
 
-Subject: [Geography]
+Subject: [History]
 
-Unit: [Rivers and flooding]
+Lesson topic: [Pentonville Prison and the separate system]
 
-Length: [For example, 6 weeks, 2 lessons a week]
+Lesson date: [For example, Tuesday 15 December]
 
-Create a medium-term plan for this unit as a table with one row per week. Columns:
+Last lesson: [Topic taught last lesson]
 
-- Week.
-- Key question or learning objective.
-- Key knowledge and vocabulary.
-- Check for understanding: one quick assessment.
-- Adaptive teaching: one likely barrier and how to reduce it.
+Last week: [Topic taught last week]
 
-Sequence the learning so each week builds on the last, and keep it ambitious for all pupils. Base it on the curriculum or scheme of work if I provide one. Otherwise, flag what I should check against our curriculum.
+Last term: [Topic taught last term]
 
-Keep it brief: the table only, a few words per cell, then up to 3 one-line points to check. No introduction.
+Last year: [Topic taught last year]
 
-Optional: [Paste or attach the curriculum, scheme of work or exam specification]`
+Create a PowerPoint lesson on this topic. Follow Rosenshine’s Principles of Instruction and Teach Like a Champion (Do Now, Cold Call, Everybody Writes, Right Is Right, Stretch It, Format Matters). Use this slide structure:
+
+1. Title and retrieval: the date, the lesson title, a big question and a retrieval quiz, all on one slide. Ask 2 questions each on last lesson, last week, last term and last year, then one bold challenge question that links ideas across topics. Each answer appears on click: add it as an animation, or if you cannot add animations, put each answer in its own text box under its question, labelled “Answer (appears on click)”.
+2. Context: a people slide or a short video task.
+3. Six key words with short definitions.
+4. Read your sheet: what pupils should underline, with ambitious vocabulary.
+5. Eight comprehension questions, building from recall to explanation, written to be cold-called.
+6. A sort or table task, then a gap fill.
+7. Discussion: three prompts.
+8. A Point, Evidence, Explain paragraph with sentence starters and a challenge.
+
+Put model answers and a model paragraph in the speaker notes, so anyone can teach the lesson, including cover staff. Ask pupils for full sentences that use the key terms.
+
+After the slides, write the reading sheet: one side of A4, one engaging narrative with subheadings, key terms in bold, set out in two columns.
+
+Check every fact, and mark anything you are unsure of with [check].
+
+Pupils read the slides and anyone may teach from the notes, so keep it brief: no introduction or summary. Keep slide text short; detail goes in the speaker notes and the reading sheet. Use UK English.
+
+Optional: [Attach the scheme of work, a previous lesson or resources to base it on]`
     },
     {
-      id: "critical-peer",
-      title: "Critical peer",
-      description: "Honest, specific feedback on a draft from a supportive colleague’s point of view.",
-      icon: "peer",
-      categories: ["feedback"],
+      id: "participation-scripts",
+      title: "Write means of participation scripts",
+      description: "Short instruction scripts for every activity in your PowerPoint, using the 8 means of participation.",
+      icon: "speech",
+      categories: ["planning"],
       uploadNote: true,
-      keywords: ["critical peer", "feedback", "critique", "review", "improve", "draft", "lesson plan", "letter", "policy", "presentation", "coaching", "second opinion"],
+      noteText: "Before attaching your PowerPoint, check it for pupil names, photos of pupils and other personal details.",
+      keywords: ["means of participation", "instruction scripts", "my instruction is", "3-2-1", "cold call", "show me", "signal", "silence", "routines", "behaviour", "classroom management", "rawlins way", "non-negotiables", "powerpoint", "check the means"],
       prompt:
-`What it is: [For example, a lesson plan, a letter to parents, a policy draft or a presentation]
+`Year group: [Year 9]
 
-Audience and purpose: [Who it is for and what it needs to achieve]
+Subject: [History]
 
-Feedback wanted on: [For example, clarity, tone, structure or anything I have missed]
+Lesson: [Attach the lesson PowerPoint or paste the slide content]
 
-Act as a critical but supportive colleague. Review the work below.
+Write short means of participation scripts for every activity in this lesson, using our school’s 8 non-negotiables:
 
-Give:
+1. Signal, then 100%: hand up, pause, insist. Nothing starts until every pupil is attending.
+2. Silence is the default: entry, instruction and independent work. Talk is planned and explicit.
+3. Means first, every task: talk, time, resources, help and ready signal, stated before pupils start.
+4. Check the means: two cold-call checks before starting: what, how long, what if stuck.
+5. Cold call with wait time: question, pause, then the name.
+6. Circulate twice: first, started and understood, SEND and PP first; second, progress.
+7. Correct with warmth: name the right thing, then C1, C2, C3. Challenge the behaviour, not the child.
+8. Same words, every room: “My instruction is…”, “I need you to…, thank you.”, 3-2-1, “Show me.”
 
-- Strengths: 2 things that work well.
-- Improvements: up to 3 changes that would make the biggest difference, each with a short reason.
-- Questions: 1–2 questions a sceptical reader might ask.
+For each activity, give the slide number or title, then a script of no more than 6 short lines:
 
-Be honest and specific, and point to the exact part you mean. Do not rewrite it unless I ask.
+- “My instruction is…” with the five means: talk (silent, pairs or groups), time, resources, help (“Hand up, I’ll come to you”) and the ready signal.
+- A 3-2-1 that narrates the room ready.
+- Two cold-call checks, with [Name] in place of pupils’ names: what are we doing, how long, or what do you do if stuck.
 
-Keep it brief: short bullet points, no introduction or summary.
+Use the shared phrases word for word. Make every instruction exact: the time in minutes, exactly who talks to whom, and exactly what to produce. Where the lesson does not make a means clear, choose a sensible one and mark it [check].
 
-Work: [Paste the work here or attach it]`
+I will read these aloud during the lesson, so keep it brief: only the scripts, ready to read aloud. No introduction, explanations or summary. Use UK English.`,
+      example: {
+        title: "Year 9 History — Causes of the First World War",
+        blocks: [
+          { label: "Slide 4: Rank the causes", paras: ["“My instruction is: in pairs, window side first, rank the four causes from most to least important. You have four minutes. Use the cause cards on your desk. Stuck? Hand up, I’ll come to you. When you hear 3-2-1, pens down, eyes on me.”", "“Three: finishing your ranking. Two: pens down. One: eyes this way.”", "“What are we doing [pause], [Name]?” “How long do we have [pause], [Name]?”"] }
+        ]
+      }
     },
     {
       id: "meeting-actions",
@@ -160,7 +170,9 @@ Then list the decisions made, up to 5, one line each.
 
 Do not add actions, owners or dates that are not in the notes. Do not include pupils’ names or other personal details.
 
-Keep it brief: a table of actions, then the decisions. No summary of the discussion and no introduction.
+Format each table row as: Action | Owner | Deadline
+
+Staff will scan this to find their own actions, so keep it brief: a table of actions, then the decisions. No summary of the discussion and no introduction. Use UK English.
 
 Notes: [Paste your notes here. Use initials or roles for staff, and no pupil names]`
     },
@@ -197,7 +209,9 @@ Each question must:
 
 For each question, say where in the lesson to ask it, using the slide number or title.
 
-Keep it brief: a heading for each type, then each question on one line with where to ask it in brackets. No introduction, explanations or summary.`,
+Format each question as: Question? (where to ask it, for example after slide 6)
+
+These questions go straight onto slides, so keep it brief: a heading for each type, then each question on one line with where to ask it in brackets. No introduction, explanations or summary. Use UK English.`,
       example: {
         title: "Year 8 Geography — Impacts of climate change",
         blocks: [
@@ -207,6 +221,35 @@ Keep it brief: a heading for each type, then each question on one line with wher
           { label: "Explanation", kind: "note", paras: ["Each question comes from the lesson content, has no single right answer and can be answered by any pupil, whatever their beliefs."] }
         ]
       }
+    },
+    {
+      id: "critical-peer",
+      title: "Critical peer",
+      description: "Honest, specific feedback on a draft from a supportive colleague’s point of view.",
+      icon: "peer",
+      categories: ["feedback"],
+      uploadNote: true,
+      keywords: ["critical peer", "feedback", "critique", "review", "improve", "draft", "lesson plan", "letter", "policy", "presentation", "coaching", "second opinion"],
+      prompt:
+`What it is: [For example, a lesson plan, a letter to parents, a policy draft or a presentation]
+
+Audience and purpose: [Who it is for and what it needs to achieve]
+
+Feedback wanted on: [For example, clarity, tone, structure or anything I have missed]
+
+Act as a critical but supportive colleague. Review the work below.
+
+Give:
+
+- Strengths: 2 things that work well.
+- Improvements: up to 3 changes that would make the biggest difference, each with a short reason.
+- Questions: 1–2 questions a sceptical reader might ask.
+
+Be honest and specific, and point to the exact part you mean. Do not rewrite it unless I ask.
+
+I want to act on this feedback quickly, so keep it brief: short bullet points, no introduction or summary. Use UK English.
+
+Work: [Paste the work here or attach it]`
     }
   ],
 

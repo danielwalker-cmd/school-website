@@ -46,6 +46,7 @@
   --ok: #7ad9a4;
   --ok-ink: #0f1a14;
   --safe-icon: #7ad9a4;
+  --safe-glow: #5ee39a;
   --banner: #f5cb45;
   --banner-ink: #14162a;
   --banner-shadow: #05060d;
@@ -164,7 +165,7 @@
   --ease-out: cubic-bezier(.2, .8, .2, 1);
 }
 /* AI Admin Assistant: pink lemonade (#FF5FA8, #FF3D7F, #FFD23F, #FFA24B), with dark text on the gradient for contrast. */
-:root[data-look="buff"], :root[data-look="light"] { --safe-icon: #1d6b3a; }
+:root[data-look="buff"], :root[data-look="light"] { --safe-icon: #1d6b3a; --safe-glow: #22a95b; }
 :root[data-mode="admin"] {
   --lemonade: linear-gradient(100deg, #FF5FA8 0%, #FF3D7F 38%, #FFD23F 72%, #FFA24B 100%);
   --header-bg: var(--lemonade);
@@ -181,6 +182,7 @@
   --copilot-bg: #ffffff;
   --copilot-ink: #1d0b14;
   --safe-icon: #0d5c2c;
+  --safe-glow: #18c964;
 }
 :root[data-mode="admin"][data-look="dark"] { --accent: #FF8CC0; --focus: #FFD23F; --star: #FFD23F; }
 :root[data-mode="admin"][data-look="buff"], :root[data-mode="admin"][data-look="light"] { --accent: #a3104a; --focus: #a3104a; }
@@ -273,15 +275,15 @@ mark.ph { background: var(--mark-bg); color: var(--mark-ink); border-radius: var
 }
 .site-header.is-compact { background: var(--header-glass); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 6px 24px rgba(0, 0, 0, .28); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header.is-compact { background: var(--header-bg); } }
-/* Two rows: brand and banner, then the buttons. Since 1.1 the buttons are too wide for one row with
-   a centred banner (it would need about 1,930px), so this layout is used at every width. */
+/* One row: brand, the Prompt Library banner beside the title, then the buttons on the right.
+   Narrower screens (and larger text sizes) use two rows; phones stack everything (see the media queries below). */
 .header-inner {
   max-width: 82rem; margin: 0 auto; padding: .65rem clamp(1rem, 3vw, 2rem);
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "brand banner" "actions actions"; gap: .5rem 1.25rem; align-items: center; transition: padding .2s;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "brand banner actions"; gap: .5rem 1.25rem; align-items: center; transition: padding .2s;
 }
 .brand-group { grid-area: brand; display: flex; align-items: center; gap: 1rem; }
-.header-banner { grid-area: banner; justify-self: center; }
+.header-banner { grid-area: banner; justify-self: start; }
 .logo { width: 3.5rem; height: 3.5rem; border-radius: 50%; box-shadow: 0 0 0 2px var(--banner); display: block; transition: width .2s, height .2s; }
 .site-title { font: 400 clamp(1.6rem, 2.6vw, 2.15rem)/1.05 "Archivo Black", "Arial Black", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; color: var(--header-ink); }
 .banner {
@@ -291,18 +293,24 @@ mark.ph { background: var(--mark-bg); color: var(--mark-ink); border-radius: var
   white-space: nowrap;
 }
 .tagline { margin-top: .3rem; color: var(--header-soft); font-size: .9375rem; }
-.header-actions { grid-area: actions; justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .75rem; }
+.header-actions { grid-area: actions; justify-self: end; display: flex; flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: .75rem; }
+@media (max-width: 66rem) {
+  .header-inner { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand banner" "actions actions"; }
+  .header-actions { justify-self: stretch; flex-wrap: wrap; }
+}
+@media (max-width: 74rem) {
+  :root[data-size="large"] .header-inner, :root[data-size="xl"] .header-inner { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand banner" "actions actions"; }
+  :root[data-size="large"] .header-actions, :root[data-size="xl"] .header-actions { justify-self: stretch; flex-wrap: wrap; }
+}
+@media (max-width: 82rem) {
+  :root[data-size="xl"] .header-inner { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand banner" "actions actions"; }
+  :root[data-size="xl"] .header-actions { justify-self: stretch; flex-wrap: wrap; }
+}
 .site-header.is-compact .header-inner { padding-block: .4rem; }
 .site-header.is-compact .logo { width: 2.5rem; height: 2.5rem; }
 .site-header.is-compact .site-title { font-size: clamp(1.3rem, 2vw, 1.65rem); }
 .site-header.is-compact .header-banner { font-size: clamp(.95rem, 1.3vw, 1.1rem); }
 .site-header.is-compact .tagline { display: none; }
-.header-link {
-  display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .6rem;
-  background: none; border: 1px solid transparent; border-radius: var(--r-control); color: var(--header-ink);
-  font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
-}
-.header-link:hover { border-color: var(--header-line); text-decoration-thickness: 2px; }
 /* Copilot: plain school-coloured button; a restrained multicoloured border appears on hover and focus. No animation. */
 .copilot-btn {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .4rem 1rem;
@@ -339,25 +347,30 @@ mark.ph { background: var(--mark-bg); color: var(--mark-ink); border-radius: var
   :root[data-size] .header-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "banner" "actions"; }
   .header-actions { justify-content: flex-start; gap: .4rem; }
   .header-tools { display: contents; }
-  .safe-btn { padding-inline: .5rem; gap: .3rem; font-size: .875rem; }
   .mode-switch { padding: 0 .25rem; gap: .35rem; font-size: .875rem; }
-  /* Phones: Safeguarding and Admin together on one row; Copilot, help and settings on the next */
-  .site-header .header-link { order: 0; } .site-header .safe-btn { order: 1; } .site-header .mode-switch { order: 2; }
-  .site-header .copilot-btn { order: 3; } .site-header .help-btn { order: 4; } .site-header .settings-btn { order: 5; }
-  .site-header .icon-btn { width: 2.5rem; height: 2.5rem; }
-  .site-header.is-compact .header-banner, .site-header.is-compact .header-link { display: none; }
+  .site-header .icon-btn, .site-header .safe-btn { width: 2.5rem; height: 2.5rem; }
+  .copilot-btn { padding-inline: .7rem; }
+  .copilot-btn .i { display: none; } /* "(opens in a new tab)" is still announced */
+  .header-actions { gap: .3rem; }
+  .mode-switch { --tw: 2.9rem; --th: 1.65rem; --kw: 1.25rem; padding: 0; gap: .3rem; }
+  .site-header.is-compact .header-banner { display: none; }
 }
 
 /* ---------- Header tools: safeguarding button, Admin switch, help ---------- */
 .header-tools { display: inline-flex; align-items: center; gap: .6rem; border-radius: var(--r-control); }
+/* Safeguarding: the green shield on its own (name and tooltip "Safeguarding"); it glows green on hover and focus */
 .safe-btn {
-  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .35rem .8rem;
-  background: transparent; color: var(--header-ink); border: 1px solid var(--header-line); border-radius: var(--r-control);
-  font-weight: 700; font-size: .9375rem; white-space: nowrap; transition: background-color .12s, border-color .12s;
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  background: transparent; color: var(--safe-icon); border: 1px solid var(--header-line); border-radius: var(--r-control);
+  transition: border-color .2s, box-shadow .25s, background-color .2s;
 }
-.safe-btn .i { width: 1.3rem; height: 1.3rem; color: var(--safe-icon); stroke-width: 2.2; }
-.safe-btn:hover { background: rgba(255, 255, 255, .12); border-color: var(--header-ink); }
-:root[data-look="buff"] .safe-btn:hover, :root[data-mode="admin"] .safe-btn:hover { background: rgba(0, 0, 0, .08); }
+.safe-btn .i { width: 1.5rem; height: 1.5rem; stroke-width: 2.2; transition: filter .25s, transform .25s var(--ease-out); }
+.safe-btn:hover, .safe-btn:focus-visible {
+  border-color: var(--safe-glow); background: color-mix(in srgb, var(--safe-glow) 14%, transparent);
+  box-shadow: 0 0 0 1px var(--safe-glow), 0 0 .9rem .15rem color-mix(in srgb, var(--safe-glow) 70%, transparent);
+}
+.safe-btn:hover .i, .safe-btn:focus-visible .i { filter: drop-shadow(0 0 .35rem var(--safe-glow)); transform: scale(1.08); }
+.safe-btn[data-tip]::after { right: 50%; transform: translateX(50%); }
 /* Slide switch: a real checkbox (role="switch"), so it works with keyboard and screen readers */
 .mode-switch { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .35rem; cursor: pointer; color: var(--header-ink); font-weight: 700; font-size: .9375rem; border-radius: var(--r-control); position: relative; white-space: nowrap; }
 .mode-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -498,6 +511,7 @@ mark.ph { background: var(--mark-bg); color: var(--mark-ink); border-radius: var
   background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-control);
   transition: border-color .12s, box-shadow .12s;
 }
+textarea.fill-input { resize: vertical; min-height: 4.5rem; line-height: 1.45; font: inherit; }
 .fill-input::placeholder { color: var(--soft); opacity: 1; }
 .fill-input:hover { border-color: var(--soft); }
 .fill-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus); }
@@ -505,6 +519,28 @@ mark.ph { background: var(--mark-bg); color: var(--mark-ink); border-radius: var
 .fill-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-top: .1rem; }
 .fill-hint { font-size: .8125rem; color: var(--soft); }
 .fill-clear { font-size: .875rem; flex: none; }
+/* Empty search: matches in the other library, and a link to suggest a prompt */
+.empty-more { display: grid; justify-items: center; gap: .6rem; margin: .25rem 0 .9rem; }
+/* "Can't find what you need?": a highlighted panel so it catches the eye */
+.empty-suggest {
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .6rem 1rem;
+  margin-top: .35rem; padding: .9rem 1.25rem; max-width: 36rem;
+  font-size: 1.125rem; font-weight: 700; color: var(--ink);
+  background: color-mix(in srgb, var(--banner) 12%, var(--surface));
+  border: 2px solid var(--banner); border-radius: var(--r-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--banner) 18%, transparent);
+}
+.empty .empty-suggest { color: var(--ink); }
+.empty-suggest .i { width: 1.6rem; height: 1.6rem; color: var(--banner); flex: none; }
+.empty-suggest a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .45rem 1rem;
+  background: var(--banner); color: var(--banner-ink); border-radius: var(--r-control);
+  font-weight: 800; text-decoration: none; box-shadow: 3px 3px 0 var(--banner-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.empty-suggest a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--banner-shadow); }
+.empty-suggest a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.empty-suggest a .i { width: 1.1rem; height: 1.1rem; color: currentColor; }
 .preview-guide { font-size: .875rem; font-weight: 600; }
 .upload-note { font-size: .8125rem; color: var(--soft); display: flex; gap: .45rem; align-items: flex-start; }
 .upload-note .i { width: 1rem; height: 1rem; margin-top: .15rem; color: var(--ok); }
@@ -640,10 +676,10 @@ legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
 }
 
 /* ---------- Press feedback: every button shrinks slightly while pressed ---------- */
-.btn, .btn-primary, .icon-btn, .chip, .text-btn, .header-link, .copilot-btn, .tab, .clear-search, .opt, .opt span, .skip-link {
+.btn, .btn-primary, .icon-btn, .chip, .text-btn, .copilot-btn, .tab, .clear-search, .opt, .opt span, .skip-link {
   transition: transform .14s var(--ease-out), background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s;
 }
-.btn:active, .btn-primary:active, .icon-btn:active, .chip:active, .text-btn:active, .header-link:active,
+.btn:active, .btn-primary:active, .icon-btn:active, .chip:active, .text-btn:active,
 .copilot-btn:active, .tab:active, .clear-search:active, .opt:active, .safety summary:active { transform: var(--press); }
 
 /* ---------- Dialog entrance and exit (dialogs with the "animated" class) ---------- */
